@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/coleccionFragment">
+
+    <fragment
+        android:id="@+id/coleccionFragment"
+        android:name="es.sanclemente.xogoteca.ColeccionFragment"
+        android:label="@string/titulo_coleccion"
+        tools:layout="@layout/fragment_coleccion" >
+        <action
+            android:id="@+id/accion_coleccion_a_formulario"
+            app:destination="@id/formularioFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pendentesFragment"
+        android:name="es.sanclemente.xogoteca.PendentesFragment"
+        android:label="@string/titulo_pendentes"
+        tools:layout="@layout/fragment_pendentes" />
+
+    <fragment
+        android:id="@+id/axudaFragment"
+        android:name="es.sanclemente.xogoteca.AxudaFragment"
+        android:label="@string/titulo_axuda"
+        tools:layout="@layout/fragment_axuda" />
+    <fragment
+        android:id="@+id/formularioFragment"
+        android:name="es.sanclemente.xogoteca.FormularioFragment"
+        android:label="@string/titulo_formulario"
+        tools:layout="@layout/fragment_formulario" />
+
+</navigation>

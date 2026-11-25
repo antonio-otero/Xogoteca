@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+    android:id="@+id/coleccionFragment"
+    android:icon="@drawable/ic_coleccion"
+    android:title="@string/titulo_coleccion" />
+
+    <item
+        android:id="@+id/axudaFragment"
+        android:icon="@drawable/ic_axuda"
+        android:title="@string/titulo_axuda" />
+
+    <item
+        android:id="@+id/pendentesFragment"
+        android:icon="@drawable/ic_pendentes"
+        android:title="@string/titulo_pendentes" />
+
+</menu>

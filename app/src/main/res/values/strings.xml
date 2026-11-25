@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">Xogoteca</string>
+
+    <!-- Títulos das pantallas: van no label de cada destino do grafo -->
+    <string name="titulo_coleccion">Colección</string>
+    <string name="titulo_pendentes">Pendentes</string>
+    <string name="titulo_axuda">Axuda</string>
+    <string name="titulo_formulario">Novo xogo</string>
+
+    <!-- Menú da barra de arriba -->
+    <string name="accion_ordenar">Ordenar</string>
+    <string name="accion_baleirar">Baleirar a colección</string>
+
+    <!-- Pantalla Colección -->
+    <string name="texto_baleiro">Aínda non hai xogos.\nPreme + para engadir o primeiro.</string>
+    <string name="desc_engadir">Engadir xogo</string>
+    <string name="aviso_ordenar">A colección aínda non se pode ordenar</string>
+    <string name="aviso_baleirar">A colección xa está baleira</string>
+
+    <!-- Pantallas Pendentes e Axuda -->
+    <string name="texto_pendentes">Aquí aparecerán os xogos que aínda non remataches.</string>
+    <string name="texto_axuda">Xogoteca leva a conta da túa colección: o título, a plataforma e as horas xogadas de cada xogo.</string>
+
+    <!-- Formulario -->
+    <string name="pista_titulo">Título do xogo</string>
+    <string name="etiqueta_plataforma">Plataforma</string>
+    <string name="pista_horas">Horas xogadas</string>
+    <string name="etiqueta_rematado">Xa o rematei</string>
+    <string name="bt_gardar">Gardar</string>
+    <string name="erro_titulo_baleiro">Escribe o título do xogo</string>
+    <string name="erro_horas_baleiras">Indica cantas horas levas (pode ser 0)</string>
+    <string name="aviso_listo">«%1$s» está listo para gardar</string>
+    <string name="accion_limpar">Limpar</string>
+
+    <string-array name="plataformas">
+        <item>PC</item>
+        <item>Consola</item>
+        <item>Portátil</item>
+        <item>Móbil</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

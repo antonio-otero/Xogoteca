@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- ifRoom: vese como icona se hai sitio na barra -->
+    <item
+        android:id="@+id/accion_ordenar"
+        android:icon="@drawable/ic_ordenar"
+        android:title="@string/accion_ordenar"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/accion_baleirar"
+        app:showAsAction="collapseActionView"
+        android:title="@string/accion_baleirar"/>
+
+
+</menu>

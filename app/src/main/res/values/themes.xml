@@ -1,0 +1,14 @@
+<resources>
+    <style name="Base.Theme.Xogoteca" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cor_principal</item>
+        <item name="colorOnPrimary">@color/cor_sobre_principal</item>
+        <item name="colorSecondary">@color/cor_secundaria</item>
+    </style>
+
+    <style name="Theme.Xogoteca" parent="Base.Theme.Xogoteca" />
+
+    <!-- Tema só para a barra de arriba: a frecha e as iconas do menú collen a cor de colorControlNormal -->
+    <style name="ThemeOverlay.Xogoteca.Barra" parent="">
+        <item name="colorControlNormal">?attr/colorOnPrimary</item>
+    </style>
+</resources>
