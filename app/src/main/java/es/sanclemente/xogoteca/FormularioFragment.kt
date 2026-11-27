@@ -1,59 +1,61 @@
 package es.sanclemente.xogoteca
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import com.google.android.material.snackbar.Snackbar
+import es.sanclemente.xogoteca.databinding.FragmentFormularioBinding
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [FormularioFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class FormularioFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
+    private var _binding: FragmentFormularioBinding? = null
+    private val binding get() = checkNotNull(_binding) {
+        "No se puede acceder al binding porque es nulo. ¿Está visible la vista?"
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_formulario, container, false)
+    ): View {
+        _binding = FragmentFormularioBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment FormularioFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            FormularioFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.btGardar.setOnClickListener {
+            // Los campos se leen AQUÍ, al pulsar: antes todavía están vacíos
+            val titulo = binding.etTitulo.text.toString().trim()
+            val horas = binding.etHoras.text.toString().trim()
+
+            // El error se enseña en el propio campo; con null se borra
+            binding.tilTitulo.error =
+                if (titulo.isEmpty()) getString(R.string.erro_titulo_baleiro) else null
+            binding.tilHoras.error =
+                if (horas.isEmpty()) getString(R.string.erro_horas_baleiras) else null
+
+            if (titulo.isNotEmpty() && horas.isNotEmpty()) {
+                amosarListo(titulo)
             }
+        }
+    }
+
+    private fun amosarListo(titulo: String) {
+        Snackbar.make(binding.root, getString(R.string.aviso_listo, titulo), Snackbar.LENGTH_LONG)
+            .setAction(R.string.accion_limpar) {
+                binding.etTitulo.setText("")
+                binding.etHoras.setText("")
+                binding.swRematado.isChecked = false
+            }
+            .show()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }
