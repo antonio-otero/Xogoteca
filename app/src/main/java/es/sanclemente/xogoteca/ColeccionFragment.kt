@@ -9,6 +9,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.MenuProvider
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
@@ -55,6 +56,9 @@ class ColeccionFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos)
+        binding.tvBaleiro.isVisible = false
 
         val barra = requireActivity().findViewById<MaterialToolbar>(R.id.toolbar)
         barra.addMenuProvider(menuColeccion, viewLifecycleOwner, Lifecycle.State.RESUMED)
