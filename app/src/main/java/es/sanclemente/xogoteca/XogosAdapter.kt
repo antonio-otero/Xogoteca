@@ -6,7 +6,8 @@ import androidx.recyclerview.widget.RecyclerView
 import es.sanclemente.xogoteca.databinding.FilaXogoBinding
 
 class XogosAdapter(
-    private val xogos: List<Xogo>
+    private val xogos: List<Xogo>,
+    private val aoPulsar: (Xogo) -> Unit
 ) : RecyclerView.Adapter<XogosAdapter.XogoViewHolder>() {
 
     // Una fila: guarda su binding y sabe rellenarse
@@ -24,9 +25,10 @@ class XogosAdapter(
         return XogoViewHolder(binding)
     }
 
-    // ¿Qué pongo en la fila de esta posición?
     override fun onBindViewHolder(holder: XogoViewHolder, position: Int) {
-        holder.encher(xogos[position])
+        val xogo = xogos[position]
+        holder.encher(xogo)
+        holder.itemView.setOnClickListener { aoPulsar(xogo) }
     }
 
     // ¿Cuántas filas hay?

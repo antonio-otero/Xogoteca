@@ -57,7 +57,10 @@ class ColeccionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos)
+        //binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos)
+        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos) { xogo ->
+            Toast.makeText(requireContext(), xogo.titulo, Toast.LENGTH_SHORT).show()
+        }
         binding.tvBaleiro.isVisible = false
 
         val barra = requireActivity().findViewById<MaterialToolbar>(R.id.toolbar)
