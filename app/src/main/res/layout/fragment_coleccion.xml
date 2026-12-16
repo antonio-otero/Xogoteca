@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Pantalla Colección: la lista de juegos, el texto para cuando no hay
-    ninguno y el botón flotante. En un ConstraintLayout lo que va después en
-    el XML se pinta encima: el botón flotante, el último.
+    Pantalla Colección: arriba el filtro y el contador; debajo la lista, el
+    texto para cuando no hay juegos y el botón flotante. En un
+    ConstraintLayout lo que va después en el XML se pinta encima: el botón
+    flotante, el último.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -10,6 +11,50 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="24dp">
+
+    <!--
+        Un chip de filtro: se marca y se desmarca (isChecked), como un
+        interruptor pequeño. Con el estilo Filter enseña una ✓ al marcarlo.
+    -->
+    <com.google.android.material.chip.Chip
+        android:id="@+id/chip_sen_rematar"
+        style="@style/Widget.Material3.Chip.Filter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/chip_sen_rematar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- «20 xogos»: lo rellena el fragmento con el plural conta_xogos -->
+    <TextView
+        android:id="@+id/tv_conta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        app:layout_constraintTop_toTopOf="@id/chip_sen_rematar"
+        app:layout_constraintBottom_toBottomOf="@id/chip_sen_rematar"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--
+        La lista. app:layoutManager dice cómo colocar las filas: una debajo de
+        otra (LinearLayoutManager). Sin él la lista no enseña nada.
+        0dp × 0dp: ocupa todo lo que queda debajo del chip.
+        paddingBottom + clipToPadding="false": deja un hueco al final de la
+        lista para que la última tarjeta pueda subir por encima del botón
+        flotante en vez de quedar tapada por él.
+    -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_xogos"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="72dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintTop_toBottomOf="@id/chip_sen_rematar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Para cuando no hay juegos. Atado a los cuatro lados: queda en el centro -->
     <TextView
@@ -19,26 +64,6 @@
         android:gravity="center"
         android:text="@string/texto_baleiro"
         android:textAppearance="?attr/textAppearanceBodyLarge"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!--
-        La lista. app:layoutManager dice cómo colocar las filas: una debajo de
-        otra (LinearLayoutManager). Sin él la lista no enseña nada.
-        0dp × 0dp atada a los cuatro lados: ocupa toda la pantalla.
-        paddingBottom + clipToPadding="false": deja un hueco al final de la
-        lista para que la última tarjeta pueda subir por encima del botón
-        flotante en vez de quedar tapada por él.
-    -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_xogos"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingBottom="72dp"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

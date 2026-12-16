@@ -19,8 +19,8 @@ explican cada peza no momento en que aparece.
 | `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
 | `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
 | `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
-| `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade **← estás aquí** |
-| `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
+| `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
+| `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes **← estás aquí** |
 | `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
 | `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
 | `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
@@ -30,13 +30,15 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Aparece o **`ViewModel`**: o único sitio onde viven os xogos. Todas as pantallas piden o mesmo con `by activityViewModels()`.
+Chega **`LiveData`**: o `ViewModel` avisa e as pantallas redebúxanse soas. *Ordenar* e *Baleirar* xa se ven ao momento.
 
-- `XogotecaViewModel`: `xogos`, `buscar`, `engadir`, `ordenar` e `baleirar`. A lista substitúese enteira, non se cambia por dentro.
-- O **formulario xa engade** e volve á colección con `navigateUp()`.
-- A ficha pídelle o xogo ao `ViewModel`.
+- `_xogos` (`MutableLiveData`, privada) e `xogos` (`LiveData`, pública).
+- A colección observa con `observe(viewLifecycleOwner)`; o adaptador recibe a lista con `actualizar()`.
+- Contador co plural `conta_xogos`, chip de filtro «Sen rematar» e texto de baleiro, todo na función `amosar`.
+- *Pendentes* observa o mesmo `LiveData` e resume con `count` e `sumOf`.
 
-**Fallo a propósito:** *Ordenar* e *Baleirar* cambian os datos, pero a lista non se entera ata que cambias de pestana e volves. Seguinte paso: `LiveData`.
+Así remata a UD05. Pero se pechas a app do todo, pérdese o que engadiches.
+Seguinte paso (UD06): Room.
 
 ## Como abrir unha fase
 

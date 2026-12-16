@@ -23,6 +23,18 @@
     <string name="aviso_ordenar">Colección ordenada por título</string>
     <string name="aviso_baleirar">Colección baleirada</string>
 
+    <!-- Filtro e contador da colección -->
+    <string name="chip_sen_rematar">Sen rematar</string>
+    <!--
+        plurals: el mismo texto en singular y en plural. Se usa con
+        resources.getQuantityString(R.plurals.conta_xogos, n, n): el primer n
+        elige la forma (one/other) y el segundo rellena el %d.
+    -->
+    <plurals name="conta_xogos">
+        <item quantity="one">%d xogo</item>
+        <item quantity="other">%d xogos</item>
+    </plurals>
+
     <!-- Fila da lista. %1$s: un texto (la plataforma); %2$d: un número entero (las horas) -->
     <string name="fila_detalle">%1$s · %2$d h</string>
     <string name="desc_rematado">Rematado</string>
@@ -33,8 +45,14 @@
     <string name="estado_rematado">Rematado</string>
     <string name="estado_pendente">Sen rematar</string>
 
-    <!-- Pantallas Pendentes e Axuda -->
-    <string name="texto_pendentes">Aquí aparecerán os xogos que aínda non remataches.</string>
+    <!-- Pantalla Pendentes -->
+    <plurals name="resumo_pendentes">
+        <item quantity="one">Quédache %d xogo por rematar</item>
+        <item quantity="other">Quédanche %d xogos por rematar</item>
+    </plurals>
+    <string name="resumo_horas">Levas %1$d horas xogadas en total</string>
+
+    <!-- Pantalla Axuda -->
     <string name="texto_axuda">Xogoteca leva a conta da túa colección: o título, a plataforma e as horas xogadas de cada xogo.</string>
 
     <!-- Formulario -->

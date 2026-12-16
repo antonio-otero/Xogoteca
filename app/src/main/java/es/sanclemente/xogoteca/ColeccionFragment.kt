@@ -18,9 +18,9 @@ import com.google.android.material.snackbar.Snackbar
 import es.sanclemente.xogoteca.databinding.FragmentColeccionBinding
 
 /**
- * Pantalla «Colección»: la de inicio. Enseña la lista de juegos, tiene su
- * propio menú en la barra de arriba y un botón flotante (+) que abre el
- * formulario.
+ * Pantalla «Colección»: la de inicio. Enseña la lista de juegos (observando
+ * el LiveData del ViewModel), un filtro y un contador; tiene su propio menú en
+ * la barra de arriba y un botón flotante (+) que abre el formulario.
  */
 class ColeccionFragment : Fragment() {
 
@@ -40,6 +40,14 @@ class ColeccionFragment : Fragment() {
     // fragmento tendría el suyo y volveríamos a tener copias separadas.
     private val viewModel: XogotecaViewModel by activityViewModels()
 
+    // El adaptador es una propiedad: lo usan onViewCreated (para crearlo) y
+    // amosar (para darle la lista cada vez que cambia).
+    private val adaptador = XogosAdapter { xogo ->
+        // La función aoPulsar: navega a la ficha pasando el id del juego
+        val accion = ColeccionFragmentDirections.accionColeccionADetalle(xogo.id)
+        findNavController().navigate(accion)
+    }
+
     // El menú de esta pantalla. Un MenuProvider tiene dos funciones:
     // - onCreateMenu: qué opciones hay (se inflan desde res/menu).
     // - onMenuItemSelected: qué pasa al pulsar cada una. Devuelve true si la
@@ -52,10 +60,8 @@ class ColeccionFragment : Fragment() {
 
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
-                // OJO: el ViewModel cambia la lista, pero la pantalla NO se
-                // entera: el adaptador sigue con la lista vieja. Solo se ve el
-                // cambio al salir y volver (cambiar de pestaña). Es el problema
-                // que resuelve LiveData, en el paso siguiente.
+                // El ViewModel cambia la lista y el LiveData avisa: la
+                // pantalla se redibuja sola en el observador de onViewCreated.
                 R.id.accion_ordenar -> {
                     viewModel.ordenar()
                     amosarAviso(R.string.aviso_ordenar)
@@ -85,16 +91,21 @@ class ColeccionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // La lista: se le da un adaptador con los juegos DEL VIEWMODEL y lo
-        // que hay que hacer al pulsar una fila. La lambda { xogo -> ... } es la
-        // función aoPulsar del adaptador: navega a la ficha pasando el id.
-        binding.rvXogos.adapter = XogosAdapter(viewModel.xogos) { xogo ->
-            val accion = ColeccionFragmentDirections.accionColeccionADetalle(xogo.id)
-            findNavController().navigate(accion)
+        binding.rvXogos.adapter = adaptador
+
+        // OBSERVAR el LiveData: la función { xogos -> ... } se ejecuta ahora
+        // (con la lista actual) y otra vez cada vez que el ViewModel la cambie.
+        // viewLifecycleOwner: solo mientras exista la vista de esta pantalla;
+        // al destruirse, deja de observar sola (sin fugas ni cierres).
+        viewModel.xogos.observe(viewLifecycleOwner) { xogos ->
+            amosar(xogos)
         }
-        // El texto de «colección vacía» solo se ve si no hay juegos.
-        // isVisible = false equivale a visibility = View.GONE.
-        binding.tvBaleiro.isVisible = viewModel.xogos.isEmpty()
+
+        // Al marcar o desmarcar el chip, se vuelve a enseñar la lista actual
+        // con el filtro nuevo. Los datos no cambian: cambia lo que se enseña.
+        binding.chipSenRematar.setOnCheckedChangeListener { _, _ ->
+            amosar(viewModel.xogos.value.orEmpty())
+        }
 
         // El menú se cuelga de la BARRA (la Toolbar es un MenuHost) y no de la
         // Activity: así no hace falta setSupportActionBar.
@@ -111,6 +122,22 @@ class ColeccionFragment : Fragment() {
             val accion = ColeccionFragmentDirections.accionColeccionAFormulario()
             findNavController().navigate(accion)
         }
+    }
+
+    // Todo lo que depende de la lista, en un solo sitio: la usan el
+    // observador y el chip.
+    private fun amosar(xogos: List<Xogo>) {
+        // Con el chip marcado, solo los que no están terminados
+        val visibles = if (binding.chipSenRematar.isChecked) {
+            xogos.filter { !it.rematado }
+        } else {
+            xogos
+        }
+        adaptador.actualizar(visibles)
+        binding.tvConta.text =
+            resources.getQuantityString(R.plurals.conta_xogos, visibles.size, visibles.size)
+        // El texto de «colección vacía» solo se ve si no hay nada que enseñar
+        binding.tvBaleiro.isVisible = visibles.isEmpty()
     }
 
     // Un aviso abajo con Snackbar. A diferencia del Toast, el Snackbar es una

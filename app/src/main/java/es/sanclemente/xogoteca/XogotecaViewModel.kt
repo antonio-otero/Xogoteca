@@ -1,5 +1,7 @@
 package es.sanclemente.xogoteca
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
 /**
@@ -16,29 +18,33 @@ import androidx.lifecycle.ViewModel
  */
 class XogotecaViewModel : ViewModel() {
 
-    // La lista de juegos. Empieza con los de muestra.
-    // Es una List (no se puede cambiar por dentro): para «cambiarla» se crea
-    // una lista nueva y se sustituye entera. private set: solo el ViewModel
-    // puede sustituirla; las pantallas solo la leen.
-    var xogos: List<Xogo> = MeusXogos.xogos
-        private set
+    // La lista va dentro de un LiveData: un «contenedor que avisa». Cada vez
+    // que cambia su .value, avisa a quien lo esté observando, y la pantalla
+    // se redibuja sola (ya no hay que salir y volver).
+    //
+    // Dos propiedades, el patrón de siempre:
+    // - _xogos (privada, Mutable): solo el ViewModel la cambia.
+    // - xogos (pública, LiveData a secas): las pantallas solo pueden observarla.
+    private val _xogos = MutableLiveData(MeusXogos.xogos)
+    val xogos: LiveData<List<Xogo>> = _xogos
 
-    fun buscar(id: Int): Xogo? = xogos.find { it.id == id }
+    // .value es el valor actual. Puede ser null para Kotlin, así que
+    // orEmpty() lo convierte en una lista vacía si lo fuera.
+    fun buscar(id: Int): Xogo? = _xogos.value.orEmpty().find { it.id == id }
 
     fun engadir(titulo: String, plataforma: Int, horas: Int, rematado: Boolean) {
+        val actuais = _xogos.value.orEmpty()
         // El id nuevo: uno más que el mayor que haya (1 si la lista está vacía)
-        val novoId = (xogos.maxOfOrNull { it.id } ?: 0) + 1
-        // lista + elemento = una lista NUEVA con el elemento al final
-        xogos = xogos + Xogo(novoId, titulo, plataforma, horas, rematado)
+        val novoId = (actuais.maxOfOrNull { it.id } ?: 0) + 1
+        // Se asigna una lista NUEVA a .value: eso es lo que dispara el aviso
+        _xogos.value = actuais + Xogo(novoId, titulo, plataforma, horas, rematado)
     }
 
     fun ordenar() {
-        // sortedBy devuelve una lista nueva ordenada; lowercase() para que
-        // «hades» y «Hades» vayan juntos
-        xogos = xogos.sortedBy { it.titulo.lowercase() }
+        _xogos.value = _xogos.value.orEmpty().sortedBy { it.titulo.lowercase() }
     }
 
     fun baleirar() {
-        xogos = emptyList()
+        _xogos.value = emptyList()
     }
 }
