@@ -80,6 +80,7 @@
         android:layout_height="wrap_content"
         android:contentDescription="@string/desc_engadir"
         app:srcCompat="@drawable/ic_engadir"
+        android:layout_margin="12dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
