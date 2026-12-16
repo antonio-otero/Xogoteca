@@ -2,13 +2,20 @@ package es.sanclemente.xogoteca
 
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import com.google.android.material.appbar.MaterialToolbar
 import es.sanclemente.xogoteca.databinding.FragmentColeccionBinding
 
 /**
- * Pantalla «Colección»: la de inicio. De momento solo enseña un texto.
+ * Pantalla «Colección»: la de inicio. Tiene su propio menú en la barra de arriba.
  */
 class ColeccionFragment : Fragment() {
 
@@ -23,6 +30,31 @@ class ColeccionFragment : Fragment() {
         "No se puede acceder al binding porque es nulo. ¿Está visible la vista?"
     }
 
+    // El menú de esta pantalla. Un MenuProvider tiene dos funciones:
+    // - onCreateMenu: qué opciones hay (se inflan desde res/menu).
+    // - onMenuItemSelected: qué pasa al pulsar cada una. Devuelve true si la
+    //   opción era nuestra y la hemos atendido; false si no era nuestra.
+    private val menuColeccion = object : MenuProvider {
+
+        override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+            menuInflater.inflate(R.menu.menu_coleccion, menu)
+        }
+
+        override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+            return when (menuItem.itemId) {
+                R.id.accion_ordenar -> {
+                    Toast.makeText(requireContext(), R.string.aviso_ordenar, Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.accion_baleirar -> {
+                    Toast.makeText(requireContext(), R.string.aviso_baleirar, Toast.LENGTH_SHORT).show()
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
     // 1. Crear la vista: inflar el layout con su clase de binding.
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -33,10 +65,17 @@ class ColeccionFragment : Fragment() {
         return binding.root
     }
 
-    // 2. Cuando la vista ya existe se conectan los botones, listas, etc.
-    //    (en esta pantalla todavía no hay nada que conectar).
+    // 2. Cuando la vista ya existe se conectan los botones, listas, menús...
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // El menú se cuelga de la BARRA (la Toolbar es un MenuHost) y no de la
+        // Activity: así no hace falta setSupportActionBar.
+        // Los dos últimos parámetros hacen que el menú se vea solo mientras
+        // esta pantalla está en primer plano: al cambiar de pestaña desaparece
+        // solo, y al volver aparece otra vez (sin duplicarse).
+        val barra = requireActivity().findViewById<MaterialToolbar>(R.id.toolbar)
+        barra.addMenuProvider(menuColeccion, viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
     // 3. La vista se destruye: se suelta el binding para no retener vistas

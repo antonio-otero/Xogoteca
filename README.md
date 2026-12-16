@@ -12,8 +12,8 @@ explican cada peza no momento en que aparece.
 | Tag | Unidade | Que se engade |
 |---|---|---|
 | `ud04-1-partida` | UD04 | Punto de partida: grafo, barra de arriba e contedor xa montados; tres pantallas |
-| `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration **← estás aquí** |
-| `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) |
+| `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration |
+| `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) **← estás aquí** |
 | `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
 | `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
 | `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
@@ -30,13 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-A app xa ten **barra inferior** con tres pestanas: *Colección*, *Axuda* e *Pendentes*.
+A pantalla *Colección* ten **menú propio** na barra de arriba: *Ordenar* (icona) e *Baleirar a colección* (no menú ⋮).
 
-- `menu_inferior.xml`: o `id` de cada opción é o do destino do grafo.
-- `activity_main.xml`: o contedor queda entre as dúas barras.
-- `MainActivity`: `AppBarConfiguration` coas tres pantallas principais (sen frecha) e `barraInferior.setupWithNavController`.
+- `menu_coleccion.xml` e o `showAsAction` de cada opción.
+- `ColeccionFragment`: un `MenuProvider` colgado da `MaterialToolbar` co ciclo de vida da vista, para que o menú desapareza ao cambiar de pestana.
+- De momento cada opción só ensina un `Toast`.
 
-Seguinte paso: o menú da barra de arriba.
+Seguinte paso: o botón flotante e os avisos con `Snackbar`.
 
 ## Como abrir unha fase
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Menú de la barra de arriba en la pantalla Colección.
+    showAsAction decide dónde sale cada opción:
+      ifRoom → como icono en la barra si cabe; si no, en el menú ⋮
+      never  → siempre dentro del menú ⋮ (para lo que se usa poco o es delicado)
+    Se usa app:showAsAction (no android:) porque el menú lo pinta AndroidX.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/accion_ordenar"
+        android:icon="@drawable/ic_ordenar"
+        android:title="@string/accion_ordenar"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/accion_baleirar"
+        android:title="@string/accion_baleirar"
+        app:showAsAction="never" />
+
+</menu>
