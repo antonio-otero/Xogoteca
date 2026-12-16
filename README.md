@@ -23,20 +23,20 @@ explican cada peza no momento en que aparece.
 | `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
 | `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
 | `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
-| `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer **← estás aquí** |
-| `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) |
+| `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
+| `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) **← estás aquí** |
 | `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final |
 | `extra-caratulas` | Extra | Carátulas descargadas por URL con Coil (non entra no exame) |
 
 ## Neste punto
 
-Desde a **ficha** pódese **borrar** un xogo, e o aviso permite **desfacer**.
+As contas de *Pendentes* xa as fai a **base de datos**.
 
-- `@Delete` no DAO; `borrar` e `recuperar` no `ViewModel` (recuperar = inserir o mesmo xogo co seu mesmo `id`).
-- `menu_detalle.xml` con `accion_borrar` e `ic_borrar`.
-- A ficha garda `xogoActual` e colga o `Snackbar` da Activity (`R.id.main`), porque ela mesma se pecha con `navigateUp()`.
+- `pendentes()`: `SELECT … WHERE rematado = 0`.
+- `horasTotais()`: `COALESCE(SUM(horas), 0)`, para que coa táboa baleira dea 0 e non `NULL`.
+- `PendentesFragment` observa os dous `LiveData` e xa non conta nin suma nada.
 
-Seguinte paso: que as contas de *Pendentes* as faga SQL.
+Seguinte paso: editar un xogo co mesmo formulario.
 
 ## Como abrir unha fase
 

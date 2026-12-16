@@ -10,8 +10,9 @@ import es.sanclemente.xogoteca.databinding.FragmentPendentesBinding
 
 /**
  * Pantalla «Pendentes»: cuántos juegos quedan por terminar y cuántas horas
- * llevas en total. Observa el MISMO LiveData que la colección: si añades o
- * baleiras allí, aquí ya está al día al llegar.
+ * llevas en total. Las dos cuentas las hace la base de datos (consultas
+ * pendentes y horasTotais del DAO); el fragmento ya no cuenta ni suma nada,
+ * solo enseña lo que le llega.
  *
  * Mismo patrón del binding que ColeccionFragment (allí está explicado).
  */
@@ -36,13 +37,13 @@ class PendentesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        viewModel.xogos.observe(viewLifecycleOwner) { xogos ->
-            // count y sumOf recorren la lista en Kotlin
-            val pendentes = xogos.count { !it.rematado }
-            val horas = xogos.sumOf { it.horas }
+        // Dos LiveData, dos observadores: cada texto se actualiza por su lado
+        viewModel.pendentes.observe(viewLifecycleOwner) { pendentes ->
+            val n = pendentes.size
+            binding.tvResumo.text = resources.getQuantityString(R.plurals.resumo_pendentes, n, n)
+        }
 
-            binding.tvResumo.text =
-                resources.getQuantityString(R.plurals.resumo_pendentes, pendentes, pendentes)
+        viewModel.horasTotais.observe(viewLifecycleOwner) { horas ->
             binding.tvHoras.text = getString(R.string.resumo_horas, horas)
         }
     }

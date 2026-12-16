@@ -32,6 +32,10 @@ class XogotecaViewModel(application: Application) : AndroidViewModel(application
     // ViewModel no cambia la lista, cambia la TABLA, y la lista llega sola.
     val xogos: LiveData<List<Xogo>> = dao.todos().asLiveData()
 
+    // Las cuentas de la pestaña Pendentes, hechas por SQL
+    val pendentes: LiveData<List<Xogo>> = dao.pendentes().asLiveData()
+    val horasTotais: LiveData<Int> = dao.horasTotais().asLiveData()
+
     // Un solo juego, para la ficha. También se observa: si el juego cambia
     // en la tabla, la ficha se entera.
     fun xogo(id: Int): LiveData<Xogo?> = dao.porId(id).asLiveData()

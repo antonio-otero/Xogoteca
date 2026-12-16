@@ -33,6 +33,17 @@ interface XogoDao {
     @Query("SELECT * FROM xogos WHERE id = :id")
     fun porId(id: Int): Flow<Xogo?>
 
+    // Solo los pendientes: lo filtra la base de datos con WHERE, en vez de
+    // traer todos y filtrar en Kotlin. Un Boolean se guarda como 0 o 1.
+    @Query("SELECT * FROM xogos WHERE rematado = 0 ORDER BY titulo")
+    fun pendentes(): Flow<List<Xogo>>
+
+    // La suma de las horas. Ojo: SUM de ninguna fila no da 0, da NULL, y la
+    // función promete un Int. COALESCE(x, 0) devuelve 0 cuando x es NULL,
+    // así que con la tabla vacía sale un 0 en vez de cerrarse la app.
+    @Query("SELECT COALESCE(SUM(horas), 0) FROM xogos")
+    fun horasTotais(): Flow<Int>
+
     @Insert
     suspend fun inserir(xogo: Xogo)
 
