@@ -17,7 +17,13 @@
         android:id="@+id/coleccionFragment"
         android:name="es.sanclemente.xogoteca.ColeccionFragment"
         android:label="@string/titulo_coleccion"
-        tools:layout="@layout/fragment_coleccion" />
+        tools:layout="@layout/fragment_coleccion">
+
+        <!-- De la colección al formulario: la usa el botón flotante -->
+        <action
+            android:id="@+id/accion_coleccion_a_formulario"
+            app:destination="@id/formularioFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/pendentesFragment"
@@ -30,5 +36,12 @@
         android:name="es.sanclemente.xogoteca.AxudaFragment"
         android:label="@string/titulo_axuda"
         tools:layout="@layout/fragment_axuda" />
+
+    <!-- No está en la barra inferior: en él la barra de arriba enseña la flecha -->
+    <fragment
+        android:id="@+id/formularioFragment"
+        android:name="es.sanclemente.xogoteca.FormularioFragment"
+        android:label="@string/titulo_formulario"
+        tools:layout="@layout/fragment_formulario" />
 
 </navigation>

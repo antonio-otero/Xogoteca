@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario para añadir un juego. De momento, solo el campo del título. -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp">
+
+    <!--
+        Un campo de texto de Material son DOS vistas:
+          TextInputLayout   → la caja: la pista (hint) que sube, el error, el borde
+          TextInputEditText → el texto que se escribe
+        O hint vai no TextInputLayout, non no campo de dentro.
+    -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_titulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/pista_titulo"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- textCapSentences: el teclado empieza en mayúscula -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_titulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

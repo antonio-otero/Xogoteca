@@ -7,15 +7,17 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.snackbar.Snackbar
 import es.sanclemente.xogoteca.databinding.FragmentColeccionBinding
 
 /**
- * Pantalla «Colección»: la de inicio. Tiene su propio menú en la barra de arriba.
+ * Pantalla «Colección»: la de inicio. Tiene su propio menú en la barra de arriba
+ * y un botón flotante (+) que abre el formulario.
  */
 class ColeccionFragment : Fragment() {
 
@@ -43,11 +45,11 @@ class ColeccionFragment : Fragment() {
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
                 R.id.accion_ordenar -> {
-                    Toast.makeText(requireContext(), R.string.aviso_ordenar, Toast.LENGTH_SHORT).show()
+                    amosarAviso(R.string.aviso_ordenar)
                     true
                 }
                 R.id.accion_baleirar -> {
-                    Toast.makeText(requireContext(), R.string.aviso_baleirar, Toast.LENGTH_SHORT).show()
+                    amosarAviso(R.string.aviso_baleirar)
                     true
                 }
                 else -> false
@@ -76,6 +78,23 @@ class ColeccionFragment : Fragment() {
         // solo, y al volver aparece otra vez (sin duplicarse).
         val barra = requireActivity().findViewById<MaterialToolbar>(R.id.toolbar)
         barra.addMenuProvider(menuColeccion, viewLifecycleOwner, Lifecycle.State.RESUMED)
+
+        // El botón flotante navega al formulario con la acción del grafo.
+        // ColeccionFragmentDirections la genera Safe Args al compilar (si no
+        // existe, falta hacer Build › Assemble Project tras cambiar el grafo).
+        binding.fabEngadir.setOnClickListener {
+            val accion = ColeccionFragmentDirections.accionColeccionAFormulario()
+            findNavController().navigate(accion)
+        }
+    }
+
+    // Un aviso abajo con Snackbar. A diferencia del Toast, el Snackbar es una
+    // vista de nuestra pantalla: se puede colocar y puede llevar un botón.
+    // setAnchorView lo pone encima del botón flotante para no taparlo.
+    private fun amosarAviso(texto: Int) {
+        Snackbar.make(binding.root, texto, Snackbar.LENGTH_SHORT)
+            .setAnchorView(binding.fabEngadir)
+            .show()
     }
 
     // 3. La vista se destruye: se suelta el binding para no retener vistas

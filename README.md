@@ -13,8 +13,8 @@ explican cada peza no momento en que aparece.
 |---|---|---|
 | `ud04-1-partida` | UD04 | Punto de partida: grafo, barra de arriba e contedor xa montados; tres pantallas |
 | `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration |
-| `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) **← estás aquí** |
-| `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
+| `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) |
+| `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar **← estás aquí** |
 | `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
 | `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
 | `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
@@ -30,13 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-A pantalla *Colección* ten **menú propio** na barra de arriba: *Ordenar* (icona) e *Baleirar a colección* (no menú ⋮).
+A colección ten un **botón flotante** (+) que abre o formulario, e os avisos do menú son agora un **`Snackbar`**.
 
-- `menu_coleccion.xml` e o `showAsAction` de cada opción.
-- `ColeccionFragment`: un `MenuProvider` colgado da `MaterialToolbar` co ciclo de vida da vista, para que o menú desapareza ao cambiar de pestana.
-- De momento cada opción só ensina un `Toast`.
+- `nav_graph.xml`: destino `formularioFragment` e acción `accion_coleccion_a_formulario`.
+- `ColeccionFragment`: navegar con `ColeccionFragmentDirections` e a función `amosarAviso` con `setAnchorView`.
+- O formulario aínda só ten o campo do título.
 
-Seguinte paso: o botón flotante e os avisos con `Snackbar`.
+Seguinte paso: completar o formulario e validalo.
 
 ## Como abrir unha fase
 
