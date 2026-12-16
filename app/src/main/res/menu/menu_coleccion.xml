@@ -9,11 +9,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <!-- Desde Room ya no hay «Ordenar»: la consulta trae la lista ordenada -->
     <item
-        android:id="@+id/accion_ordenar"
-        android:icon="@drawable/ic_ordenar"
-        android:title="@string/accion_ordenar"
-        app:showAsAction="ifRoom" />
+        android:id="@+id/accion_mostra"
+        android:title="@string/accion_mostra"
+        app:showAsAction="never" />
 
     <item
         android:id="@+id/accion_baleirar"

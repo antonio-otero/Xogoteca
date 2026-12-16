@@ -21,8 +21,8 @@ explican cada peza no momento en que aparece.
 | `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
 | `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
 | `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
-| `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) **← estás aquí** |
-| `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
+| `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
+| `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan **← estás aquí** |
 | `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
 | `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) |
 | `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final |
@@ -30,14 +30,15 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Só **Gradle**: Room e KSP engadidos ao proxecto. A app funciona exactamente igual que ao final da UD05.
+Os datos gárdanse nunha **base de datos** con Room: pecha a app do todo, ábrea e os xogos seguen aí.
 
-- `libs.versions.toml`: `ksp = "2.3.13"`, `room = "2.8.5"`, `room-runtime` e `room-compiler`.
-- Raíz: `alias(libs.plugins.ksp) apply false`.
-- Módulo: KSP **antes** de Safe Args, que segue sendo o último; `ksp(libs.androidx.room.compiler)`.
+- As tres pezas: `Xogo` como `@Entity`, `XogoDao` (consultas con `Flow`, cambios con `suspend`) e `XogotecaDatabase`.
+- O `ViewModel` pasa a `AndroidViewModel`: `dao.todos().asLiveData()` e os cambios con `viewModelScope.launch`.
+- A colección **empeza baleira**: menú ⋮ › *Engadir xogos de mostra*.
+- Fóra *Ordenar*: a consulta xa trae a lista ordenada.
+- A ficha **observa** o seu xogo con `viewModel.xogo(id)`.
 
-O primeiro *Sync* **necesita internet**: descarga Room e KSP.
-Seguinte paso: as tres pezas de Room.
+Seguinte paso: borrar un xogo desde a ficha.
 
 ## Como abrir unha fase
 

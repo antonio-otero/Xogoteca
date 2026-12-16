@@ -1,50 +1,65 @@
 package es.sanclemente.xogoteca
 
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asLiveData
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 
 /**
- * El ViewModel de la app: el ÚNICO sitio donde viven los juegos.
+ * El ViewModel de la app: por él pasan TODOS los datos.
  *
- * Problema que resuelve: cada pantalla tenía su propia copia de los datos
- * (MeusXogos), así que el formulario no podía añadir un juego a la colección.
- * Ahora todas las pantallas piden el MISMO ViewModel y le preguntan a él.
+ * Hasta la UD05 GUARDABA la lista. Desde la UD06 solo PREGUNTA: los datos
+ * son de la base de datos (Room). Las pantallas no notan el cambio: siguen
+ * observando viewModel.xogos igual que antes.
  *
  * Dos reglas:
- * - Las pantallas piden y enseñan; el ViewModel guarda y cambia los datos.
- * - Un ViewModel nunca guarda vistas, bindings ni el contexto: vive más que
- *   las pantallas (sobrevive, por ejemplo, a girar el móvil).
+ * - Las pantallas piden y enseñan; el ViewModel habla con el DAO.
+ *   Ningún fragmento usa el DAO ni la base de datos.
+ * - Un ViewModel nunca guarda vistas, bindings ni el contexto de una pantalla.
+ *
+ * AndroidViewModel en vez de ViewModel: recibe la Application, que hace falta
+ * para abrir la base de datos. Los fragmentos lo siguen pidiendo igual, con
+ * by activityViewModels(), sin factorías.
  */
-class XogotecaViewModel : ViewModel() {
+class XogotecaViewModel(application: Application) : AndroidViewModel(application) {
 
-    // La lista va dentro de un LiveData: un «contenedor que avisa». Cada vez
-    // que cambia su .value, avisa a quien lo esté observando, y la pantalla
-    // se redibuja sola (ya no hay que salir y volver).
-    //
-    // Dos propiedades, el patrón de siempre:
-    // - _xogos (privada, Mutable): solo el ViewModel la cambia.
-    // - xogos (pública, LiveData a secas): las pantallas solo pueden observarla.
-    private val _xogos = MutableLiveData(MeusXogos.xogos)
-    val xogos: LiveData<List<Xogo>> = _xogos
+    private val dao = XogotecaDatabase.obter(application).xogoDao()
 
-    // .value es el valor actual. Puede ser null para Kotlin, así que
-    // orEmpty() lo convierte en una lista vacía si lo fuera.
-    fun buscar(id: Int): Xogo? = _xogos.value.orEmpty().find { it.id == id }
+    // El DAO devuelve un Flow; las pantallas observan un LiveData.
+    // asLiveData() convierte uno en otro. Ya no hay _xogos ni .value: el
+    // ViewModel no cambia la lista, cambia la TABLA, y la lista llega sola.
+    val xogos: LiveData<List<Xogo>> = dao.todos().asLiveData()
 
+    // Un solo juego, para la ficha. También se observa: si el juego cambia
+    // en la tabla, la ficha se entera.
+    fun xogo(id: Int): LiveData<Xogo?> = dao.porId(id).asLiveData()
+
+    // Las funciones suspend del DAO se lanzan en una CORRUTINA: un trabajo
+    // que se hace aparte sin parar la pantalla. viewModelScope.launch { } es
+    // la receta: si el ViewModel desaparece, sus corrutinas se cancelan.
     fun engadir(titulo: String, plataforma: Int, horas: Int, rematado: Boolean) {
-        val actuais = _xogos.value.orEmpty()
-        // El id nuevo: uno más que el mayor que haya (1 si la lista está vacía)
-        val novoId = (actuais.maxOfOrNull { it.id } ?: 0) + 1
-        // Se asigna una lista NUEVA a .value: eso es lo que dispara el aviso
-        _xogos.value = actuais + Xogo(novoId, titulo, plataforma, horas, rematado)
+        viewModelScope.launch {
+            // Sin id: lo pone la base de datos (id = 0 por defecto)
+            dao.inserir(
+                Xogo(titulo = titulo, plataforma = plataforma, horas = horas, rematado = rematado)
+            )
+        }
     }
 
-    fun ordenar() {
-        _xogos.value = _xogos.value.orEmpty().sortedBy { it.titulo.lowercase() }
+    // Los juegos de muestra traen su id puesto (1, 2, 3...). Si se insertan
+    // así, la segunda vez chocarían con los que ya están. copy(id = 0) hace
+    // una copia de cada uno sin id, para que la base de datos les ponga otro.
+    fun engadirMostra() {
+        viewModelScope.launch {
+            dao.inserirVarios(MeusXogos.xogos.map { it.copy(id = 0) })
+        }
     }
 
     fun baleirar() {
-        _xogos.value = emptyList()
+        viewModelScope.launch {
+            dao.borrarTodos()
+        }
     }
 }

@@ -60,11 +60,12 @@ class ColeccionFragment : Fragment() {
 
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
-                // El ViewModel cambia la lista y el LiveData avisa: la
-                // pantalla se redibuja sola en el observador de onViewCreated.
-                R.id.accion_ordenar -> {
-                    viewModel.ordenar()
-                    amosarAviso(R.string.aviso_ordenar)
+                // El ViewModel cambia la TABLA; el Flow del DAO vuelve a dar
+                // la lista, el LiveData avisa y la pantalla se redibuja sola
+                // en el observador de onViewCreated.
+                R.id.accion_mostra -> {
+                    viewModel.engadirMostra()
+                    amosarAviso(R.string.aviso_mostra)
                     true
                 }
                 R.id.accion_baleirar -> {

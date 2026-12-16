@@ -42,11 +42,20 @@ class DetalleFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Se le pide el juego al ViewModel por su id (así también se
-        // encuentran los añadidos con el formulario). Puede no existir (null):
-        // con ?: return se sale de la función y la ficha se queda vacía.
-        val xogo = viewModel.buscar(args.idXogo) ?: return
+        // Ya no hay lista guardada donde buscar: se le pregunta a la base de
+        // datos, OBSERVANDO un LiveData con un solo juego. Los datos llegan un
+        // instante después de abrir la ficha, por eso se rellena dentro del
+        // observador.
+        viewModel.xogo(args.idXogo).observe(viewLifecycleOwner) { xogo ->
+            // Puede llegar null (ese id no existe): entonces no se hace nada
+            if (xogo != null) {
+                encher(xogo)
+            }
+        }
+    }
 
+    // Rellenar los cuatro textos con un juego
+    private fun encher(xogo: Xogo) {
         // La plataforma es una posición: el texto se busca en el array
         val plataforma = resources.getStringArray(R.array.plataformas)[xogo.plataforma]
 

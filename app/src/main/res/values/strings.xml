@@ -14,13 +14,13 @@
     <string name="titulo_detalle">Ficha do xogo</string>
 
     <!-- Menú da barra de arriba -->
-    <string name="accion_ordenar">Ordenar</string>
+    <string name="accion_mostra">Engadir xogos de mostra</string>
     <string name="accion_baleirar">Baleirar a colección</string>
 
     <!-- Pantalla Colección -->
-    <string name="texto_baleiro">Aínda non hai xogos.\nPreme + para engadir o primeiro.</string>
+    <string name="texto_baleiro">Aínda non hai xogos.\nPreme + para engadir o primeiro\nou carga os de mostra no menú ⋮.</string>
     <string name="desc_engadir">Engadir xogo</string>
-    <string name="aviso_ordenar">Colección ordenada por título</string>
+    <string name="aviso_mostra">Engadíronse os xogos de mostra</string>
     <string name="aviso_baleirar">Colección baleirada</string>
 
     <!-- Filtro e contador da colección -->
