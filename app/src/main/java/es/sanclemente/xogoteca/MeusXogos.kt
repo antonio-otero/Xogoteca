@@ -30,4 +30,9 @@ object MeusXogos {
         Xogo(19, "Vampire Survivors", 3, 25, true),
         Xogo(20, "Subnautica", 0, 40, true)
     )
+
+    // Devuelve el juego con ese id, o null si no hay ninguno.
+    // find recorre la lista y se queda con el primero que cumple la condición.
+    // El ? de Xogo? avisa de que puede no encontrarlo.
+    fun buscar(id: Int): Xogo? = xogos.find { it.id == id }
 }

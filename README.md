@@ -17,8 +17,8 @@ explican cada peza no momento en que aparece.
 | `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
 | `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
 | `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
-| `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila **← estás aquí** |
-| `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
+| `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
+| `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) **← estás aquí** |
 | `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
 | `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
 | `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
@@ -30,13 +30,14 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Cada xogo vai agora nunha **tarxeta** (`MaterialCardView`) con título, detalle («PC · 42 h») e unha icona se está rematado. Ao **premer unha fila** sae un `Toast` co título.
+Ao premer un xogo ábrese a súa **ficha**.
 
-- `fila_xogo.xml` dentro dunha `MaterialCardView`.
-- `XogosAdapter` recibe unha función `aoPulsar: (Xogo) -> Unit`: o fragmento decide que pasa.
-- Textos novos: `fila_detalle` (`%1$s · %2$d h`) e `desc_rematado`.
+- `nav_graph.xml`: destino `detalleFragment` co argumento `idXogo` (enteiro) e a acción `accion_coleccion_a_detalle`.
+- `ColeccionFragment` navega pasando `xogo.id`.
+- `DetalleFragment` recibe o `id` con `by navArgs()` e busca o xogo con `MeusXogos.buscar`.
 
-Seguinte paso: abrir a ficha do xogo en vez do `Toast`.
+Pero o formulario aínda non pode engadir: cada pantalla ten os seus datos.
+Seguinte paso: o `ViewModel`.
 
 ## Como abrir unha fase
 

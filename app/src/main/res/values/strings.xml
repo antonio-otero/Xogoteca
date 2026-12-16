@@ -11,6 +11,7 @@
     <string name="titulo_pendentes">Pendentes</string>
     <string name="titulo_axuda">Axuda</string>
     <string name="titulo_formulario">Novo xogo</string>
+    <string name="titulo_detalle">Ficha do xogo</string>
 
     <!-- Menú da barra de arriba -->
     <string name="accion_ordenar">Ordenar</string>
@@ -25,6 +26,12 @@
     <!-- Fila da lista. %1$s: un texto (la plataforma); %2$d: un número entero (las horas) -->
     <string name="fila_detalle">%1$s · %2$d h</string>
     <string name="desc_rematado">Rematado</string>
+
+    <!-- Ficha do xogo -->
+    <string name="detalle_plataforma">Plataforma: %1$s</string>
+    <string name="detalle_horas">%1$d horas xogadas</string>
+    <string name="estado_rematado">Rematado</string>
+    <string name="estado_pendente">Sen rematar</string>
 
     <!-- Pantallas Pendentes e Axuda -->
     <string name="texto_pendentes">Aquí aparecerán os xogos que aínda non remataches.</string>

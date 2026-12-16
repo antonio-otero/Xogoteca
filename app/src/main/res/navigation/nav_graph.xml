@@ -23,6 +23,11 @@
         <action
             android:id="@+id/accion_coleccion_a_formulario"
             app:destination="@id/formularioFragment" />
+
+        <!-- De la colección a la ficha: la usa la lista al pulsar una fila -->
+        <action
+            android:id="@+id/accion_coleccion_a_detalle"
+            app:destination="@id/detalleFragment" />
     </fragment>
 
     <fragment
@@ -36,6 +41,23 @@
         android:name="es.sanclemente.xogoteca.AxudaFragment"
         android:label="@string/titulo_axuda"
         tools:layout="@layout/fragment_axuda" />
+
+    <!--
+        La ficha de un juego. Recibe un ARGUMENTO: el id del juego que tiene
+        que enseñar. Con Safe Args el argumento tiene tipo (integer → Int): si
+        se intenta navegar sin pasarlo, o con un texto, no compila.
+        Se pasa solo el id, no el juego entero: la ficha lo busca por su id.
+    -->
+    <fragment
+        android:id="@+id/detalleFragment"
+        android:name="es.sanclemente.xogoteca.DetalleFragment"
+        android:label="@string/titulo_detalle"
+        tools:layout="@layout/fragment_detalle">
+
+        <argument
+            android:name="idXogo"
+            app:argType="integer" />
+    </fragment>
 
     <!-- No está en la barra inferior: en él la barra de arriba enseña la flecha -->
     <fragment
