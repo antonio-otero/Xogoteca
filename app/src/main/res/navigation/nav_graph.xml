@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    El grafo de navegación: qué pantallas (destinos) tiene la app y cómo se va
+    de una a otra (acciones).
+      android:id    → el nombre del destino; lo usaremos también en los menús
+      android:name  → la clase del fragmento
+      android:label → el título que pone la barra de arriba al llegar
+    startDestination: la pantalla con la que arranca la app.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/coleccionFragment">
+
+    <fragment
+        android:id="@+id/coleccionFragment"
+        android:name="es.sanclemente.xogoteca.ColeccionFragment"
+        android:label="@string/titulo_coleccion"
+        tools:layout="@layout/fragment_coleccion" />
+
+    <fragment
+        android:id="@+id/pendentesFragment"
+        android:name="es.sanclemente.xogoteca.PendentesFragment"
+        android:label="@string/titulo_pendentes"
+        tools:layout="@layout/fragment_pendentes" />
+
+    <fragment
+        android:id="@+id/axudaFragment"
+        android:name="es.sanclemente.xogoteca.AxudaFragment"
+        android:label="@string/titulo_axuda"
+        tools:layout="@layout/fragment_axuda" />
+
+</navigation>

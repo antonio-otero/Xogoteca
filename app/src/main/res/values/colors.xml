@@ -1,0 +1,7 @@
+<resources>
+    <color name="cor_principal">#FF4A2C82</color>
+    <color name="cor_sobre_principal">#FFFFFFFF</color>
+    <color name="cor_secundaria">#FFF2B134</color>
+
+    <color name="icona_fondo">#FFEDE7F6</color>
+</resources>

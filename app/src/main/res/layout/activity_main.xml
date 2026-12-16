@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    El marco de la app: la barra de arriba y, debajo, el hueco donde se cambian
+    las pantallas. El id "main" lo usa MainActivity para dejar sitio a las
+    barras del sistema.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!--
+        La barra de arriba. El tema es NoActionBar, así que la barra la ponemos
+        nosotros. ThemeOverlay.Xogoteca.Barra pinta la flecha y las iconas del
+        color del texto de la barra (ver themes.xml).
+    -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.Xogoteca.Barra"
+        app:titleTextColor="?attr/colorOnPrimary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--
+        El contenedor de navegación. Tres atributos imprescindibles:
+          android:name       → qué fragmento va dentro: el NavHostFragment
+          app:navGraph       → qué grafo de navegación usa
+          app:defaultNavHost → el botón «atrás» del sistema vuelve por el grafo
+        Alto 0dp y atado arriba (a la barra) y abajo (al padre): ocupa todo el
+        sitio que queda. Con wrap_content las listas no se verían enteras.
+    -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
