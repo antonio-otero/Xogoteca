@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    El marco de la app: la barra de arriba y, debajo, el hueco donde se cambian
-    las pantallas. El id "main" lo usa MainActivity para dejar sitio a las
+    El marco de la app: la barra de arriba, el hueco donde se cambian las
+    pantallas y la barra inferior con las pestañas. El id "main" lo usa MainActivity para dejar sitio a las
     barras del sistema.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
@@ -34,8 +34,10 @@
           android:name       → qué fragmento va dentro: el NavHostFragment
           app:navGraph       → qué grafo de navegación usa
           app:defaultNavHost → el botón «atrás» del sistema vuelve por el grafo
-        Alto 0dp y atado arriba (a la barra) y abajo (al padre): ocupa todo el
-        sitio que queda. Con wrap_content las listas no se verían enteras.
+        Alto 0dp y atado arriba (a la barra de arriba) y abajo (a la barra
+        inferior): ocupa todo el sitio que queda entre las dos. Con
+        wrap_content, o atado al fondo del padre, la barra inferior taparía
+        la parte de abajo de cada pantalla.
     -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host"
@@ -45,6 +47,23 @@
         app:defaultNavHost="true"
         app:navGraph="@navigation/nav_graph"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toTopOf="@id/barra_inferior"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--
+        La barra inferior: una pestaña por pantalla principal. Sus opciones
+        salen de menu_inferior.xml, y cada opción tiene el MISMO id que el
+        destino del grafo al que lleva. Así el NavController sabe adónde ir
+        sin escribir ningún listener.
+        labeled: enseña siempre el texto de las pestañas, no solo el icono.
+    -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/barra_inferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:menu="@menu/menu_inferior"
+        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

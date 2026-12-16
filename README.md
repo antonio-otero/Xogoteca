@@ -11,8 +11,8 @@ explican cada peza no momento en que aparece.
 
 | Tag | Unidade | Que se engade |
 |---|---|---|
-| `ud04-1-partida` | UD04 | Punto de partida: grafo, barra de arriba e contedor xa montados; tres pantallas **← estás aquí** |
-| `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration |
+| `ud04-1-partida` | UD04 | Punto de partida: grafo, barra de arriba e contedor xa montados; tres pantallas |
+| `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration **← estás aquí** |
 | `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) |
 | `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
 | `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
@@ -30,16 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Todo o visto ata o exame, xa montado:
+A app xa ten **barra inferior** con tres pestanas: *Colección*, *Axuda* e *Pendentes*.
 
-- Gradle configurado (AGP 9.2.1, Gradle 9.4.1, Navigation e Safe Args 2.10.2).
-- `MainActivity` con ViewBinding, a `MaterialToolbar` e o contedor de navegación, conectados co `NavController`.
-- Grafo con tres destinos: `coleccionFragment` (inicio), `pendentesFragment` e `axudaFragment`.
-- Tres fragmentos co patrón `_binding`.
-- Textos en `strings.xml`, cores, tema e iconas.
+- `menu_inferior.xml`: o `id` de cada opción é o do destino do grafo.
+- `activity_main.xml`: o contedor queda entre as dúas barras.
+- `MainActivity`: `AppBarConfiguration` coas tres pantallas principais (sen frecha) e `barraInferior.setupWithNavController`.
 
-Ao executar vese a pantalla *Colección* co seu título na barra. Aínda non hai
-forma de ir ás outras dúas pantallas: iso é o seguinte, a barra inferior.
+Seguinte paso: o menú da barra de arriba.
 
 ## Como abrir unha fase
 

@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.setupWithNavController
 import es.sanclemente.xogoteca.databinding.ActivityMainBinding
 
@@ -13,8 +14,9 @@ import es.sanclemente.xogoteca.databinding.ActivityMainBinding
  * La única Activity de la app.
  *
  * Una sola Activity y muchas pantallas: cada pantalla es un fragmento, y la
- * Activity solo pone el «marco» que no cambia (la barra de arriba) y el hueco
- * donde se van cambiando los fragmentos (el contenedor de navegación).
+ * Activity solo pone el «marco» que no cambia (la barra de arriba y la barra
+ * inferior) y el hueco donde se van cambiando los fragmentos (el contenedor
+ * de navegación).
  */
 class MainActivity : AppCompatActivity() {
 
@@ -36,7 +38,10 @@ class MainActivity : AppCompatActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(barras.left, barras.top, barras.right, barras.bottom)
-            insets
+            // CONSUMED: «ya me he ocupado yo». Si no, la barra inferior volvería
+            // a sumar por su cuenta el hueco de la barra de gestos y saldría
+            // el doble de alta.
+            WindowInsetsCompat.CONSUMED
         }
 
         // El NavController es quien cambia de pantalla. Vive dentro del
@@ -44,9 +49,20 @@ class MainActivity : AppCompatActivity() {
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host) as NavHostFragment
         val navController = navHost.navController
 
+        // Las pantallas principales: las de la barra inferior. En ellas la
+        // barra de arriba NO enseña la flecha de volver, porque son de primer
+        // nivel (se llega con una pestaña, no «entrando» desde otra pantalla).
+        val pantallasPrincipais = AppBarConfiguration(
+            setOf(R.id.coleccionFragment, R.id.pendentesFragment, R.id.axudaFragment)
+        )
+
         // Conectar la barra de arriba con el NavController: el título cambia
-        // solo con el android:label de cada destino del grafo, y aparece la
-        // flecha de volver cuando no estamos en la pantalla de inicio.
-        binding.toolbar.setupWithNavController(navController)
+        // solo con el android:label de cada destino del grafo, y la flecha
+        // aparece solo fuera de las pantallas principales.
+        binding.toolbar.setupWithNavController(navController, pantallasPrincipais)
+
+        // Conectar la barra inferior: al pulsar una pestaña navega al destino
+        // con su mismo id, y la pestaña se marca sola al cambiar de pantalla.
+        binding.barraInferior.setupWithNavController(navController)
     }
 }
