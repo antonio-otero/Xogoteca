@@ -24,19 +24,20 @@ explican cada peza no momento en que aparece.
 | `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
 | `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
 | `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
-| `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) **← estás aquí** |
-| `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final |
+| `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) |
+| `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final **← estás aquí** |
 | `extra-caratulas` | Extra | Carátulas descargadas por URL con Coil (non entra no exame) |
 
 ## Neste punto
 
-As contas de *Pendentes* xa as fai a **base de datos**.
+Xa se pode **editar** un xogo, co **mesmo formulario** que serve para crealo. É a Xogoteca da **entrega final**.
 
-- `pendentes()`: `SELECT … WHERE rematado = 0`.
-- `horasTotais()`: `COALESCE(SUM(horas), 0)`, para que coa táboa baleira dea 0 e non `NULL`.
-- `PendentesFragment` observa os dous `LiveData` e xa non conta nin suma nada.
+- O formulario recibe `idXogo` con `defaultValue` 0: 0 = xogo novo; outro número = editar ese.
+- A ficha ten `accion_editar` e navega con `accion_detalle_a_formulario`.
+- O formulario énchese **unha soa vez** (`savedInstanceState == null` e `enchido`) e garda con `@Update`.
+- Ao volver, a ficha xa ensina os datos novos sen facer nada: está a observar o seu xogo na táboa.
 
-Seguinte paso: editar un xogo co mesmo formulario.
+Queda un extra que non entra no exame: as carátulas.
 
 ## Como abrir unha fase
 

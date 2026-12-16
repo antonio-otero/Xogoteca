@@ -4,6 +4,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/accion_editar"
+        android:icon="@drawable/ic_editar"
+        android:title="@string/accion_editar"
+        app:showAsAction="ifRoom" />
+
+    <item
         android:id="@+id/accion_borrar"
         android:icon="@drawable/ic_borrar"
         android:title="@string/accion_borrar"

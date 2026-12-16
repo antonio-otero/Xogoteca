@@ -19,7 +19,8 @@ import es.sanclemente.xogoteca.databinding.FragmentDetalleBinding
 
 /**
  * La ficha de un juego. Se llega pulsando una fila de la colección, que pasa
- * el id del juego como argumento (Safe Args). Desde su menú se borra el juego.
+ * el id del juego como argumento (Safe Args). Desde su menú se edita o se
+ * borra el juego.
  *
  * Mismo patrón del binding que ColeccionFragment (allí está explicado).
  */
@@ -52,6 +53,10 @@ class DetalleFragment : Fragment() {
 
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
+                R.id.accion_editar -> {
+                    editar()
+                    true
+                }
                 R.id.accion_borrar -> {
                     borrar()
                     true
@@ -101,6 +106,15 @@ class DetalleFragment : Fragment() {
         binding.tvEstado.text = getString(
             if (xogo.rematado) R.string.estado_rematado else R.string.estado_pendente
         )
+    }
+
+    // Abrir el formulario pasándole el id de este juego. Al volver, la ficha
+    // ya enseña los datos nuevos sin hacer nada: está observando su juego en
+    // la base de datos, y @Update lo ha cambiado.
+    private fun editar() {
+        val xogo = xogoActual ?: return
+        val accion = DetalleFragmentDirections.accionDetalleAFormulario(xogo.id)
+        findNavController().navigate(accion)
     }
 
     private fun borrar() {

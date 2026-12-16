@@ -47,6 +47,7 @@
     <string name="accion_borrar">Borrar</string>
     <string name="aviso_borrado">Borraches «%1$s»</string>
     <string name="accion_desfacer">Desfacer</string>
+    <string name="accion_editar">Editar</string>
 
     <!-- Pantalla Pendentes -->
     <plurals name="resumo_pendentes">
@@ -68,6 +69,8 @@
     <string name="erro_horas_baleiras">Indica cantas horas levas (pode ser 0)</string>
     <!-- %1$s: hueco para un texto que se pasa desde Kotlin con getString(id, valor) -->
     <string name="aviso_gardado">Gardouse «%1$s»</string>
+    <string name="bt_gardar_cambios">Gardar cambios</string>
+    <string name="aviso_actualizado">Xogo actualizado</string>
 
     <!-- Las plataformas: un juego guarda la POSICIÓN (0, 1, 2 o 3), no el texto -->
     <string-array name="plataformas">

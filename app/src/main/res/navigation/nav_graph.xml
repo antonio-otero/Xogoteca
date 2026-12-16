@@ -57,13 +57,31 @@
         <argument
             android:name="idXogo"
             app:argType="integer" />
+
+        <!-- De la ficha al formulario, para editar ese juego -->
+        <action
+            android:id="@+id/accion_detalle_a_formulario"
+            app:destination="@id/formularioFragment" />
     </fragment>
 
-    <!-- No está en la barra inferior: en él la barra de arriba enseña la flecha -->
+    <!--
+        No está en la barra inferior: en él la barra de arriba enseña la flecha.
+        Sirve para CREAR y para EDITAR. Su argumento idXogo tiene un valor por
+        defecto (0), así que pasarlo es opcional:
+          - desde la colección no se pasa → llega 0 → juego nuevo
+          - desde la ficha se pasa el id  → se edita ese juego
+        Ningún juego guardado tiene id 0: la base de datos empieza en 1.
+    -->
     <fragment
         android:id="@+id/formularioFragment"
         android:name="es.sanclemente.xogoteca.FormularioFragment"
         android:label="@string/titulo_formulario"
-        tools:layout="@layout/fragment_formulario" />
+        tools:layout="@layout/fragment_formulario">
+
+        <argument
+            android:name="idXogo"
+            android:defaultValue="0"
+            app:argType="integer" />
+    </fragment>
 
 </navigation>

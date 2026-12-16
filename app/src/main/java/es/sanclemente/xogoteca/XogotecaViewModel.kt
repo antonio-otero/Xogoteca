@@ -61,6 +61,12 @@ class XogotecaViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun actualizar(xogo: Xogo) {
+        viewModelScope.launch {
+            dao.actualizar(xogo)
+        }
+    }
+
     fun borrar(xogo: Xogo) {
         viewModelScope.launch {
             dao.borrar(xogo)

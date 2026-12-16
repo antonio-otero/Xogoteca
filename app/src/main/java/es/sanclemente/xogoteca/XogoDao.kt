@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -49,6 +50,11 @@ interface XogoDao {
 
     @Insert
     suspend fun inserirVarios(xogos: List<Xogo>)
+
+    // Room cambia la fila cuya CLAVE PRIMARIA es la del juego que recibe:
+    // por eso, al editar, el Xogo nuevo lleva el MISMO id que el original
+    @Update
+    suspend fun actualizar(xogo: Xogo)
 
     // Room borra la fila cuya CLAVE PRIMARIA es la del juego que recibe
     // (el resto de campos le dan igual)
