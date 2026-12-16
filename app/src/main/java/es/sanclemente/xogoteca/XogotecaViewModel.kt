@@ -57,6 +57,21 @@ class XogotecaViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun borrar(xogo: Xogo) {
+        viewModelScope.launch {
+            dao.borrar(xogo)
+        }
+    }
+
+    // Deshacer un borrado: volver a insertar EL MISMO juego, con su mismo id.
+    // Como ese id ya está libre (se acaba de borrar), no choca con nadie, y
+    // el juego vuelve exactamente igual que estaba.
+    fun recuperar(xogo: Xogo) {
+        viewModelScope.launch {
+            dao.inserir(xogo)
+        }
+    }
+
     fun baleirar() {
         viewModelScope.launch {
             dao.borrarTodos()

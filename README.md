@@ -22,23 +22,21 @@ explican cada peza no momento en que aparece.
 | `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
 | `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
 | `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
-| `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan **← estás aquí** |
-| `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
+| `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
+| `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer **← estás aquí** |
 | `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) |
 | `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final |
 | `extra-caratulas` | Extra | Carátulas descargadas por URL con Coil (non entra no exame) |
 
 ## Neste punto
 
-Os datos gárdanse nunha **base de datos** con Room: pecha a app do todo, ábrea e os xogos seguen aí.
+Desde a **ficha** pódese **borrar** un xogo, e o aviso permite **desfacer**.
 
-- As tres pezas: `Xogo` como `@Entity`, `XogoDao` (consultas con `Flow`, cambios con `suspend`) e `XogotecaDatabase`.
-- O `ViewModel` pasa a `AndroidViewModel`: `dao.todos().asLiveData()` e os cambios con `viewModelScope.launch`.
-- A colección **empeza baleira**: menú ⋮ › *Engadir xogos de mostra*.
-- Fóra *Ordenar*: a consulta xa trae a lista ordenada.
-- A ficha **observa** o seu xogo con `viewModel.xogo(id)`.
+- `@Delete` no DAO; `borrar` e `recuperar` no `ViewModel` (recuperar = inserir o mesmo xogo co seu mesmo `id`).
+- `menu_detalle.xml` con `accion_borrar` e `ic_borrar`.
+- A ficha garda `xogoActual` e colga o `Snackbar` da Activity (`R.id.main`), porque ela mesma se pecha con `navigateUp()`.
 
-Seguinte paso: borrar un xogo desde a ficha.
+Seguinte paso: que as contas de *Pendentes* as faga SQL.
 
 ## Como abrir unha fase
 

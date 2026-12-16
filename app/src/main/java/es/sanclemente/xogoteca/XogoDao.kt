@@ -1,6 +1,7 @@
 package es.sanclemente.xogoteca
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
@@ -37,6 +38,11 @@ interface XogoDao {
 
     @Insert
     suspend fun inserirVarios(xogos: List<Xogo>)
+
+    // Room borra la fila cuya CLAVE PRIMARIA es la del juego que recibe
+    // (el resto de campos le dan igual)
+    @Delete
+    suspend fun borrar(xogo: Xogo)
 
     @Query("DELETE FROM xogos")
     suspend fun borrarTodos()

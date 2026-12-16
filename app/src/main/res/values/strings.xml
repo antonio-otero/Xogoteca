@@ -44,6 +44,9 @@
     <string name="detalle_horas">%1$d horas xogadas</string>
     <string name="estado_rematado">Rematado</string>
     <string name="estado_pendente">Sen rematar</string>
+    <string name="accion_borrar">Borrar</string>
+    <string name="aviso_borrado">Borraches «%1$s»</string>
+    <string name="accion_desfacer">Desfacer</string>
 
     <!-- Pantalla Pendentes -->
     <plurals name="resumo_pendentes">
