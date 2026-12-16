@@ -25,19 +25,18 @@ explican cada peza no momento en que aparece.
 | `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
 | `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
 | `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) |
-| `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final **← estás aquí** |
-| `extra-caratulas` | Extra | Carátulas descargadas por URL con Coil (non entra no exame) |
+| `ud06-5-editar` | UD06 | Editar un xogo co mesmo formulario (@Update) · entrega final |
+| `extra-caratulas` | Extra | Carátulas descargadas por URL con Coil (non entra no exame) **← estás aquí** |
 
 ## Neste punto
 
-Xa se pode **editar** un xogo, co **mesmo formulario** que serve para crealo. É a Xogoteca da **entrega final**.
+**Extra** (non entra no exame): carátulas descargadas de internet con **Coil**.
 
-- O formulario recibe `idXogo` con `defaultValue` 0: 0 = xogo novo; outro número = editar ese.
-- A ficha ten `accion_editar` e navega con `accion_detalle_a_formulario`.
-- O formulario énchese **unha soa vez** (`savedInstanceState == null` e `enchido`) e garda con `@Update`.
-- Ao volver, a ficha xa ensina os datos novos sen facer nada: está a observar o seu xogo na táboa.
-
-Queda un extra que non entra no exame: as carátulas.
+- Coil **3.3.0** (`coil` e `coil-network-okhttp`). Non subir de versión: desde a 3.6 non compila con AGP 9.2.
+- Permiso `INTERNET` no manifesto.
+- `Xogo` gaña `caratula: String? = null`, ao final. **A táboa cambia: desinstala a app** antes de executala, ou pecharase ao abrir.
+- `MeusXogos` coas URL das cabeceiras de Steam. Só a URL: a imaxe non vai no proxecto.
+- Carátula na ficha e miniatura en cada fila, coa icona gris se non hai imaxe ou non hai rede.
 
 ## Como abrir unha fase
 

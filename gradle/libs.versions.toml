@@ -14,6 +14,8 @@ recyclerview = "1.4.0"
 lifecycle = "2.10.0"          # ViewModel (y LiveData): sin -ktx, esos artefactos están vacíos desde la 2.8
 ksp = "2.3.13"                # KSP: lee las anotaciones de Room y escribe el código que falta
 room = "2.8.5"                # la última 2.x (Room 3 cambia de paquete: androidx.room3)
+coil = "3.3.0"                # carga de imágenes. NO subir: desde la 3.6 Coil usa un Kotlin
+                              # más nuevo que el que integra AGP 9.2 y no compila
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -28,6 +30,8 @@ androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle
 androidx-lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycle" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+coil = { group = "io.coil-kt.coil3", name = "coil", version.ref = "coil" }
+coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

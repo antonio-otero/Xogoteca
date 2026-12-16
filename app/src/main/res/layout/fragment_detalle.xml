@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    La ficha de un juego: cuatro textos encadenados de arriba abajo.
+    La ficha de un juego: la carátula arriba y cuatro textos encadenados
+    debajo.
     Los textos se rellenan desde DetalleFragment; aquí no hay ninguno escrito.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout
@@ -10,12 +11,31 @@
     android:layout_height="match_parent"
     android:padding="24dp">
 
+    <!--
+        Extra: la carátula, de borde a borde. Ancho 0dp atado a los dos lados
+        y alto 0dp: el alto lo pone la proporción de las cabeceras de Steam
+        (460 × 215). fitCenter: la imagen entera, sin recortar.
+        El fondo colorSurfaceVariant marca el hueco mientras se descarga.
+    -->
+    <ImageView
+        android:id="@+id/iv_caratula"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="?attr/colorSurfaceVariant"
+        android:contentDescription="@string/desc_caratula"
+        android:scaleType="fitCenter"
+        app:layout_constraintDimensionRatio="460:215"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <TextView
         android:id="@+id/tv_titulo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/iv_caratula"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

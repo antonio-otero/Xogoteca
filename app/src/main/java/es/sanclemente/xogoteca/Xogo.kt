@@ -26,5 +26,9 @@ data class Xogo(
     val titulo: String,
     val plataforma: Int,     // la POSICIÓN dentro del array «plataformas» de strings.xml (0 = PC...)
     val horas: Int,
-    val rematado: Boolean
+    val rematado: Boolean,
+    // Extra: la URL de la carátula (null si no tiene). Va AL FINAL y con valor
+    // por defecto para que MeusXogos y engadir sigan compilando sin tocarlos.
+    // Solo se guarda la URL: la imagen tiene derechos y no va en el proyecto.
+    val caratula: String? = null
 )

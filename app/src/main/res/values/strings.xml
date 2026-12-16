@@ -38,6 +38,7 @@
     <!-- Fila da lista. %1$s: un texto (la plataforma); %2$d: un número entero (las horas) -->
     <string name="fila_detalle">%1$s · %2$d h</string>
     <string name="desc_rematado">Rematado</string>
+    <string name="desc_caratula">Carátula do xogo</string>
 
     <!-- Ficha do xogo -->
     <string name="detalle_plataforma">Plataforma: %1$s</string>

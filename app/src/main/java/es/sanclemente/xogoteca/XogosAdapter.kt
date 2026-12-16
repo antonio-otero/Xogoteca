@@ -5,6 +5,9 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
+import coil3.load
+import coil3.request.error
+import coil3.request.placeholder
 import es.sanclemente.xogoteca.databinding.FilaXogoBinding
 
 /**
@@ -54,6 +57,18 @@ class XogosAdapter(
             // Hay que dar valor SIEMPRE, también cuando es false: la fila se
             // recicla y podría traer el icono visible de un juego anterior.
             binding.ivRematado.isVisible = xogo.rematado
+
+            // Extra: la miniatura. Coil la descarga, la guarda en caché y la
+            // pinta; mientras tanto (placeholder) o si falla o no hay URL
+            // (error), el icono gris.
+            // Va aquí, en encher, por el reciclaje: cada vez que una fila se
+            // reutiliza para otro juego se vuelve a llamar a load, y Coil
+            // cancela la descarga anterior de ese ImageView. Así nunca sale la
+            // carátula de un juego en la fila de otro.
+            binding.ivMiniatura.load(xogo.caratula) {
+                placeholder(R.drawable.ic_caratula)
+                error(R.drawable.ic_caratula)
+            }
         }
     }
 

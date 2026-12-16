@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono gris para cuando un juego no tiene carátula o no se puede descargar -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FF79747E"
+        android:fillType="evenOdd"
+        android:pathData="M4,5h16v14h-16z M6,16l3.5,-4.5l2.5,3l3.5,-4.5l4.5,6z" />
+</vector>

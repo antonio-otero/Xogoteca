@@ -13,6 +13,10 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import coil3.load
+import coil3.request.crossfade
+import coil3.request.error
+import coil3.request.placeholder
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.snackbar.Snackbar
 import es.sanclemente.xogoteca.databinding.FragmentDetalleBinding
@@ -106,6 +110,16 @@ class DetalleFragment : Fragment() {
         binding.tvEstado.text = getString(
             if (xogo.rematado) R.string.estado_rematado else R.string.estado_pendente
         )
+
+        // Extra: la carátula. Coil la descarga, la guarda en caché y la pinta.
+        // La descarga no va en el hilo principal y no hay que escribir ninguna
+        // corrutina: Coil lo hace todo por dentro (como Room con suspend).
+        // crossfade: aparece con un fundido. Sin red, o sin URL, el icono gris.
+        binding.ivCaratula.load(xogo.caratula) {
+            crossfade(true)
+            placeholder(R.drawable.ic_caratula)
+            error(R.drawable.ic_caratula)
+        }
     }
 
     // Abrir el formulario pasándole el id de este juego. Al volver, la ficha

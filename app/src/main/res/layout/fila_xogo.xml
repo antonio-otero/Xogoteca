@@ -18,15 +18,40 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:padding="12dp">
 
+        <!--
+            Extra: la miniatura de la carátula, a la izquierda. 96dp de ancho y
+            el alto sale de la proporción de las cabeceras de Steam (460 × 215)
+            con layout_constraintDimensionRatio (por eso alto 0dp).
+            fitCenter: la imagen entera, sin recortar; como el hueco tiene su
+            misma proporción, lo llena sin bandas.
+        -->
+        <ImageView
+            android:id="@+id/iv_miniatura"
+            android:layout_width="96dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/desc_caratula"
+            android:scaleType="fitCenter"
+            app:layout_constraintDimensionRatio="460:215"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!--
+            Los dos textos van a la derecha de la miniatura, en una cadena
+            vertical «packed»: juntos y centrados a la altura de la imagen.
+        -->
         <TextView
             android:id="@+id/tv_titulo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintVertical_chainStyle="packed"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/tv_detalle"
+            app:layout_constraintStart_toEndOf="@id/iv_miniatura"
             app:layout_constraintEnd_toStartOf="@id/iv_rematado" />
 
         <!-- «PC · 42 h»: se compone en el adaptador con el texto fila_detalle -->
@@ -34,10 +59,11 @@
             android:id="@+id/tv_detalle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginStart="12dp"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             app:layout_constraintTop_toBottomOf="@id/tv_titulo"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/iv_miniatura"
             app:layout_constraintEnd_toStartOf="@id/iv_rematado" />
 
         <!-- El icono de «terminado»: el adaptador lo esconde en los juegos sin terminar -->

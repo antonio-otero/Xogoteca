@@ -57,4 +57,8 @@ dependencies {
     // DAO y de la base de datos. No hace falta room-ktx: vacío desde Room 2.7.
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
+
+    // Extra: carátulas
+    implementation(libs.coil)                  // carga imágenes en un ImageView
+    implementation(libs.coil.network.okhttp)   // y las descarga de internet (sin esto no carga ninguna)
 }
