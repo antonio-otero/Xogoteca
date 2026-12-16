@@ -47,4 +47,5 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.androidx.recyclerview)   // la lista de juegos (UD05)
+    implementation(libs.androidx.lifecycle.viewmodel)   // el ViewModel (UD05)
 }

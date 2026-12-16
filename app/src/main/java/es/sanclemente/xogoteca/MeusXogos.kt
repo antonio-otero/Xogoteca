@@ -2,6 +2,7 @@ package es.sanclemente.xogoteca
 
 /**
  * Los juegos de muestra, para tener algo que enseñar en la lista.
+ * Desde la UD05 solo los lee el ViewModel, que empieza con ellos.
  *
  * object: una clase de la que solo hay UN ejemplar, que se usa por su nombre
  * (MeusXogos.xogos) sin crearlo con ().

@@ -18,8 +18,8 @@ explican cada peza no momento en que aparece.
 | `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
 | `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
 | `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
-| `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) **← estás aquí** |
-| `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
+| `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
+| `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade **← estás aquí** |
 | `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
 | `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
 | `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
@@ -30,14 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Ao premer un xogo ábrese a súa **ficha**.
+Aparece o **`ViewModel`**: o único sitio onde viven os xogos. Todas as pantallas piden o mesmo con `by activityViewModels()`.
 
-- `nav_graph.xml`: destino `detalleFragment` co argumento `idXogo` (enteiro) e a acción `accion_coleccion_a_detalle`.
-- `ColeccionFragment` navega pasando `xogo.id`.
-- `DetalleFragment` recibe o `id` con `by navArgs()` e busca o xogo con `MeusXogos.buscar`.
+- `XogotecaViewModel`: `xogos`, `buscar`, `engadir`, `ordenar` e `baleirar`. A lista substitúese enteira, non se cambia por dentro.
+- O **formulario xa engade** e volve á colección con `navigateUp()`.
+- A ficha pídelle o xogo ao `ViewModel`.
 
-Pero o formulario aínda non pode engadir: cada pantalla ten os seus datos.
-Seguinte paso: o `ViewModel`.
+**Fallo a propósito:** *Ordenar* e *Baleirar* cambian os datos, pero a lista non se entera ata que cambias de pestana e volves. Seguinte paso: `LiveData`.
 
 ## Como abrir unha fase
 

@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.appbar.MaterialToolbar
@@ -34,6 +35,11 @@ class ColeccionFragment : Fragment() {
         "No se puede acceder al binding porque es nulo. ¿Está visible la vista?"
     }
 
+    // El ViewModel compartido. activityViewModels(): el de la ACTIVITY, el
+    // mismo objeto para todos los fragmentos. Con viewModels() a secas cada
+    // fragmento tendría el suyo y volveríamos a tener copias separadas.
+    private val viewModel: XogotecaViewModel by activityViewModels()
+
     // El menú de esta pantalla. Un MenuProvider tiene dos funciones:
     // - onCreateMenu: qué opciones hay (se inflan desde res/menu).
     // - onMenuItemSelected: qué pasa al pulsar cada una. Devuelve true si la
@@ -46,11 +52,17 @@ class ColeccionFragment : Fragment() {
 
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
+                // OJO: el ViewModel cambia la lista, pero la pantalla NO se
+                // entera: el adaptador sigue con la lista vieja. Solo se ve el
+                // cambio al salir y volver (cambiar de pestaña). Es el problema
+                // que resuelve LiveData, en el paso siguiente.
                 R.id.accion_ordenar -> {
+                    viewModel.ordenar()
                     amosarAviso(R.string.aviso_ordenar)
                     true
                 }
                 R.id.accion_baleirar -> {
+                    viewModel.baleirar()
                     amosarAviso(R.string.aviso_baleirar)
                     true
                 }
@@ -73,16 +85,16 @@ class ColeccionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // La lista: se le da un adaptador con los juegos de muestra y lo que
-        // hay que hacer al pulsar una fila. La lambda { xogo -> ... } es la
+        // La lista: se le da un adaptador con los juegos DEL VIEWMODEL y lo
+        // que hay que hacer al pulsar una fila. La lambda { xogo -> ... } es la
         // función aoPulsar del adaptador: navega a la ficha pasando el id.
-        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos) { xogo ->
+        binding.rvXogos.adapter = XogosAdapter(viewModel.xogos) { xogo ->
             val accion = ColeccionFragmentDirections.accionColeccionADetalle(xogo.id)
             findNavController().navigate(accion)
         }
-        // Hay juegos: el texto de «colección vacía» no se ve.
+        // El texto de «colección vacía» solo se ve si no hay juegos.
         // isVisible = false equivale a visibility = View.GONE.
-        binding.tvBaleiro.isVisible = false
+        binding.tvBaleiro.isVisible = viewModel.xogos.isEmpty()
 
         // El menú se cuelga de la BARRA (la Toolbar es un MenuHost) y no de la
         // Activity: así no hace falta setSupportActionBar.

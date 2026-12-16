@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.navArgs
 import es.sanclemente.xogoteca.databinding.FragmentDetalleBinding
 
@@ -26,6 +27,9 @@ class DetalleFragment : Fragment() {
     // la primera vez que se usa.
     private val args: DetalleFragmentArgs by navArgs()
 
+    // El mismo ViewModel que la colección y el formulario (ver ColeccionFragment)
+    private val viewModel: XogotecaViewModel by activityViewModels()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -38,9 +42,10 @@ class DetalleFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Se busca el juego por su id. Puede no existir (null): con ?: return
-        // se sale de la función y la ficha se queda vacía en vez de cerrarse.
-        val xogo = MeusXogos.buscar(args.idXogo) ?: return
+        // Se le pide el juego al ViewModel por su id (así también se
+        // encuentran los añadidos con el formulario). Puede no existir (null):
+        // con ?: return se sale de la función y la ficha se queda vacía.
+        val xogo = viewModel.buscar(args.idXogo) ?: return
 
         // La plataforma es una posición: el texto se busca en el array
         val plataforma = resources.getStringArray(R.array.plataformas)[xogo.plataforma]
