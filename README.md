@@ -20,8 +20,8 @@ explican cada peza no momento en que aparece.
 | `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
 | `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
 | `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
-| `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes **← estás aquí** |
-| `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) |
+| `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
+| `ud06-1-gradle-room` | UD06 | Gradle de Room e KSP (a app aínda funciona igual) **← estás aquí** |
 | `ud06-2-room` | UD06 | Room: entidade, DAO e base de datos; os datos quedan |
 | `ud06-3-borrar` | UD06 | Borrar desde a ficha e Desfacer |
 | `ud06-4-pendentes-sql` | UD06 | Pendentes con SQL: WHERE e COALESCE(SUM) |
@@ -30,15 +30,14 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Chega **`LiveData`**: o `ViewModel` avisa e as pantallas redebúxanse soas. *Ordenar* e *Baleirar* xa se ven ao momento.
+Só **Gradle**: Room e KSP engadidos ao proxecto. A app funciona exactamente igual que ao final da UD05.
 
-- `_xogos` (`MutableLiveData`, privada) e `xogos` (`LiveData`, pública).
-- A colección observa con `observe(viewLifecycleOwner)`; o adaptador recibe a lista con `actualizar()`.
-- Contador co plural `conta_xogos`, chip de filtro «Sen rematar» e texto de baleiro, todo na función `amosar`.
-- *Pendentes* observa o mesmo `LiveData` e resume con `count` e `sumOf`.
+- `libs.versions.toml`: `ksp = "2.3.13"`, `room = "2.8.5"`, `room-runtime` e `room-compiler`.
+- Raíz: `alias(libs.plugins.ksp) apply false`.
+- Módulo: KSP **antes** de Safe Args, que segue sendo o último; `ksp(libs.androidx.room.compiler)`.
 
-Así remata a UD05. Pero se pechas a app do todo, pérdese o que engadiches.
-Seguinte paso (UD06): Room.
+O primeiro *Sync* **necesita internet**: descarga Room e KSP.
+Seguinte paso: as tres pezas de Room.
 
 ## Como abrir unha fase
 

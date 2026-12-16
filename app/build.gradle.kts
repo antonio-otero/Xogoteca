@@ -1,7 +1,9 @@
-// app/build.gradle.kts: aquí los plugins se APLICAN. Safe Args, siempre el último.
+// app/build.gradle.kts: aquí los plugins se APLICAN. KSP antes de Safe Args,
+// y Safe Args siempre el último.
 // Sin org.jetbrains.kotlin.android: desde AGP 9.0 el soporte de Kotlin va integrado.
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
     id("androidx.navigation.safeargs.kotlin")
 }
 
@@ -49,4 +51,10 @@ dependencies {
     implementation(libs.androidx.recyclerview)   // la lista de juegos (UD05)
     implementation(libs.androidx.lifecycle.viewmodel)   // el ViewModel (UD05)
     implementation(libs.androidx.lifecycle.livedata)    // LiveData (UD05)
+
+    // Room (UD06). room-compiler va con ksp(...), no con implementation(...):
+    // no va dentro de la app, se usa al compilar para escribir el código del
+    // DAO y de la base de datos. No hace falta room-ktx: vacío desde Room 2.7.
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 }
