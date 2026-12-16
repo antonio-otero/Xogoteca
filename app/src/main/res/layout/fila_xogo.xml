@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Una fila de la lista. Alto wrap_content: si fuera match_parent, cada fila
+    ocuparía la pantalla entera.
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tv_titulo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:textAppearance="?attr/textAppearanceBodyLarge" />

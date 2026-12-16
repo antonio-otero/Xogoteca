@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla Colección. De momento, un texto centrado y el botón flotante. -->
+<!--
+    Pantalla Colección: la lista de juegos, el texto para cuando no hay
+    ninguno y el botón flotante. En un ConstraintLayout lo que va después en
+    el XML se pinta encima: el botón flotante, el último.
+-->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -7,7 +11,7 @@
     android:layout_height="match_parent"
     android:padding="24dp">
 
-    <!-- Atado a los cuatro lados del padre: queda en el centro -->
+    <!-- Para cuando no hay juegos. Atado a los cuatro lados: queda en el centro -->
     <TextView
         android:id="@+id/tv_baleiro"
         android:layout_width="0dp"
@@ -15,6 +19,21 @@
         android:gravity="center"
         android:text="@string/texto_baleiro"
         android:textAppearance="?attr/textAppearanceBodyLarge"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--
+        La lista. app:layoutManager dice cómo colocar las filas: una debajo de
+        otra (LinearLayoutManager). Sin él la lista no enseña nada.
+        0dp × 0dp atada a los cuatro lados: ocupa toda la pantalla.
+    -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_xogos"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

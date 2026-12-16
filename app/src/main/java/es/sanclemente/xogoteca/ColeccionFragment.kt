@@ -8,6 +8,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.MenuProvider
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.fragment.findNavController
@@ -16,8 +17,9 @@ import com.google.android.material.snackbar.Snackbar
 import es.sanclemente.xogoteca.databinding.FragmentColeccionBinding
 
 /**
- * Pantalla «Colección»: la de inicio. Tiene su propio menú en la barra de arriba
- * y un botón flotante (+) que abre el formulario.
+ * Pantalla «Colección»: la de inicio. Enseña la lista de juegos, tiene su
+ * propio menú en la barra de arriba y un botón flotante (+) que abre el
+ * formulario.
  */
 class ColeccionFragment : Fragment() {
 
@@ -70,6 +72,12 @@ class ColeccionFragment : Fragment() {
     // 2. Cuando la vista ya existe se conectan los botones, listas, menús...
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // La lista: se le da un adaptador con los juegos de muestra.
+        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos)
+        // Hay juegos: el texto de «colección vacía» no se ve.
+        // isVisible = false equivale a visibility = View.GONE.
+        binding.tvBaleiro.isVisible = false
 
         // El menú se cuelga de la BARRA (la Toolbar es un MenuHost) y no de la
         // Activity: así no hace falta setSupportActionBar.

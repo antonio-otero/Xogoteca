@@ -15,8 +15,8 @@ explican cada peza no momento en que aparece.
 | `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration |
 | `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) |
 | `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
-| `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación **← estás aquí** |
-| `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
+| `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
+| `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView **← estás aquí** |
 | `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
 | `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
 | `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
@@ -30,13 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-O **formulario** está completo e valida os datos, pero aínda **non garda nada**: non hai onde gardar.
+Primeira peza da UD05: o **modelo** e a **lista**.
 
-- Dous `TextInputLayout` (título e horas), `Spinner` coas plataformas, `MaterialSwitch` e botón *Gardar*.
-- Os campos lense **ao premer**, e o erro ponse no propio campo.
-- Se está todo ben, un `Snackbar` coa acción *Limpar*.
+- `Xogo`: unha `data class` (`id`, `titulo`, `plataforma` como posición no array, `horas`, `rematado`).
+- `MeusXogos`: un `object` con vinte xogos de mostra.
+- `RecyclerView` na colección, `fila_xogo.xml` (só o título) e `XogosAdapter` co seu `ViewHolder`.
 
-Así remata a UD04. Seguinte paso (UD05): o modelo e a lista de xogos.
+Seguinte paso: a fila nunha tarxeta e premer nunha fila.
 
 ## Como abrir unha fase
 
