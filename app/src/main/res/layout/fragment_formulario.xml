@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Formulario para añadir un juego. De momento, solo el campo del título. -->
+<!--
+    Formulario para añadir un juego: título, plataforma, horas y si está
+    terminado. Las vistas van encadenadas de arriba abajo, todas de borde a
+    borde (ancho 0dp atado a los dos lados).
+-->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -30,5 +34,66 @@
             android:inputType="textCapSentences" />
 
     </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Un Spinner no tiene pista: lleva una etiqueta encima -->
+    <TextView
+        android:id="@+id/tv_plataforma"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/etiqueta_plataforma"
+        app:layout_constraintTop_toBottomOf="@id/til_titulo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- android:entries rellena el desplegable con un array de strings.xml -->
+    <Spinner
+        android:id="@+id/sp_plataforma"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:entries="@array/plataformas"
+        app:layout_constraintTop_toBottomOf="@id/tv_plataforma"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_horas"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="@string/pista_horas"
+        app:layout_constraintTop_toBottomOf="@id/sp_plataforma"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- number: el teclado solo tiene números (pero el texto sigue siendo texto) -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_horas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- El interruptor de Material 3: se lee y se cambia con isChecked -->
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/sw_rematado"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/etiqueta_rematado"
+        app:layout_constraintTop_toBottomOf="@id/til_horas"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/bt_gardar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/bt_gardar"
+        app:layout_constraintTop_toBottomOf="@id/sw_rematado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

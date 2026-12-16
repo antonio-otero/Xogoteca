@@ -14,8 +14,8 @@ explican cada peza no momento en que aparece.
 | `ud04-1-partida` | UD04 | Punto de partida: grafo, barra de arriba e contedor xa montados; tres pantallas |
 | `ud04-2-barra-inferior` | UD04 | Barra inferior (BottomNavigationView) e AppBarConfiguration |
 | `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) |
-| `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar **← estás aquí** |
-| `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
+| `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
+| `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación **← estás aquí** |
 | `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
 | `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
 | `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
@@ -30,13 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-A colección ten un **botón flotante** (+) que abre o formulario, e os avisos do menú son agora un **`Snackbar`**.
+O **formulario** está completo e valida os datos, pero aínda **non garda nada**: non hai onde gardar.
 
-- `nav_graph.xml`: destino `formularioFragment` e acción `accion_coleccion_a_formulario`.
-- `ColeccionFragment`: navegar con `ColeccionFragmentDirections` e a función `amosarAviso` con `setAnchorView`.
-- O formulario aínda só ten o campo do título.
+- Dous `TextInputLayout` (título e horas), `Spinner` coas plataformas, `MaterialSwitch` e botón *Gardar*.
+- Os campos lense **ao premer**, e o erro ponse no propio campo.
+- Se está todo ben, un `Snackbar` coa acción *Limpar*.
 
-Seguinte paso: completar o formulario e validalo.
+Así remata a UD04. Seguinte paso (UD05): o modelo e a lista de xogos.
 
 ## Como abrir unha fase
 
