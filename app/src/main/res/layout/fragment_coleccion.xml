@@ -28,11 +28,16 @@
         La lista. app:layoutManager dice cómo colocar las filas: una debajo de
         otra (LinearLayoutManager). Sin él la lista no enseña nada.
         0dp × 0dp atada a los cuatro lados: ocupa toda la pantalla.
+        paddingBottom + clipToPadding="false": deja un hueco al final de la
+        lista para que la última tarjeta pueda subir por encima del botón
+        flotante en vez de quedar tapada por él.
     -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_xogos"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingBottom="72dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"

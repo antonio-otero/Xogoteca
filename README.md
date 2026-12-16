@@ -16,8 +16,8 @@ explican cada peza no momento en que aparece.
 | `ud04-3-menu` | UD04 | Menú da barra de arriba cun MenuProvider (Ordenar, Baleirar) |
 | `ud04-4-fab-snackbar` | UD04 | Botón flotante que abre o formulario e avisos con Snackbar |
 | `ud04-5-formulario` | UD04 | Formulario con TextInputLayout, Spinner, MaterialSwitch e validación |
-| `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView **← estás aquí** |
-| `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila |
+| `ud05-1-modelo-lista` | UD05 | Modelo (Xogo, MeusXogos) e lista con RecyclerView |
+| `ud05-2-tarxeta-clic` | UD05 | Fila nunha MaterialCardView e pulsar unha fila **← estás aquí** |
 | `ud05-3-ficha` | UD05 | Ficha do xogo con Safe Args (idXogo) |
 | `ud05-4-viewmodel` | UD05 | ViewModel compartido: o formulario xa engade |
 | `ud05-5-livedata` | UD05 | LiveData: contador, filtro «Sen rematar» e Pendentes |
@@ -30,13 +30,13 @@ explican cada peza no momento en que aparece.
 
 ## Neste punto
 
-Primeira peza da UD05: o **modelo** e a **lista**.
+Cada xogo vai agora nunha **tarxeta** (`MaterialCardView`) con título, detalle («PC · 42 h») e unha icona se está rematado. Ao **premer unha fila** sae un `Toast` co título.
 
-- `Xogo`: unha `data class` (`id`, `titulo`, `plataforma` como posición no array, `horas`, `rematado`).
-- `MeusXogos`: un `object` con vinte xogos de mostra.
-- `RecyclerView` na colección, `fila_xogo.xml` (só o título) e `XogosAdapter` co seu `ViewHolder`.
+- `fila_xogo.xml` dentro dunha `MaterialCardView`.
+- `XogosAdapter` recibe unha función `aoPulsar: (Xogo) -> Unit`: o fragmento decide que pasa.
+- Textos novos: `fila_detalle` (`%1$s · %2$d h`) e `desc_rematado`.
 
-Seguinte paso: a fila nunha tarxeta e premer nunha fila.
+Seguinte paso: abrir a ficha do xogo en vez do `Toast`.
 
 ## Como abrir unha fase
 

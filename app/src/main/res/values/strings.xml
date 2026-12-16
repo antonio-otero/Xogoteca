@@ -22,6 +22,10 @@
     <string name="aviso_ordenar">A colección aínda non se pode ordenar</string>
     <string name="aviso_baleirar">A colección xa está baleira</string>
 
+    <!-- Fila da lista. %1$s: un texto (la plataforma); %2$d: un número entero (las horas) -->
+    <string name="fila_detalle">%1$s · %2$d h</string>
+    <string name="desc_rematado">Rematado</string>
+
     <!-- Pantallas Pendentes e Axuda -->
     <string name="texto_pendentes">Aquí aparecerán os xogos que aínda non remataches.</string>
     <string name="texto_axuda">Xogoteca leva a conta da túa colección: o título, a plataforma e as horas xogadas de cada xogo.</string>

@@ -1,11 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Una fila de la lista. Alto wrap_content: si fuera match_parent, cada fila
-    ocuparía la pantalla entera.
+    Una fila de la lista, dentro de una tarjeta (MaterialCardView).
+    Alto wrap_content: si fuera match_parent, cada fila ocuparía la pantalla.
+    Sin style, la tarjeta es «Outlined» (borde fino, sin sombra). Los otros dos
+    estilos de Material 3 son Widget.Material3.CardView.Elevated y .Filled.
+    Los colores salen del tema: así se lee bien en modo claro y en oscuro
+    (un cardBackgroundColor="#FFFFFF" fijo sería ilegible en oscuro).
+    La tarjeta pone sola la «onda» al pulsar.
 -->
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/tv_titulo"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="16dp"
-    android:textAppearance="?attr/textAppearanceBodyLarge" />
+    android:layout_marginBottom="8dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tv_titulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/iv_rematado" />
+
+        <!-- «PC · 42 h»: se compone en el adaptador con el texto fila_detalle -->
+        <TextView
+            android:id="@+id/tv_detalle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            app:layout_constraintTop_toBottomOf="@id/tv_titulo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/iv_rematado" />
+
+        <!-- El icono de «terminado»: el adaptador lo esconde en los juegos sin terminar -->
+        <ImageView
+            android:id="@+id/iv_rematado"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/desc_rematado"
+            app:srcCompat="@drawable/ic_rematado"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

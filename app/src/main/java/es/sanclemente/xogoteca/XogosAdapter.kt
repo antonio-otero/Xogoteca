@@ -2,6 +2,7 @@ package es.sanclemente.xogoteca
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import es.sanclemente.xogoteca.databinding.FilaXogoBinding
 
@@ -16,7 +17,11 @@ import es.sanclemente.xogoteca.databinding.FilaXogoBinding
  *   getItemCount       → cuántos juegos hay
  */
 class XogosAdapter(
-    private val xogos: List<Xogo>
+    private val xogos: List<Xogo>,
+    // Qué hacer al pulsar una fila. Es una FUNCIÓN que recibe el juego
+    // pulsado: el adaptador no decide qué pasa, lo decide el fragmento que
+    // lo crea (enseñar un Toast, abrir la ficha...).
+    private val aoPulsar: (Xogo) -> Unit
 ) : RecyclerView.Adapter<XogosAdapter.XogoViewHolder>() {
 
     // El ViewHolder es una fila: guarda su binding (fila_xogo.xml) y sabe
@@ -25,7 +30,15 @@ class XogosAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun encher(xogo: Xogo) {
+            // Los recursos (textos, arrays) se sacan del contexto de la propia fila
+            val recursos = binding.root.resources
+            val plataforma = recursos.getStringArray(R.array.plataformas)[xogo.plataforma]
+
             binding.tvTitulo.text = xogo.titulo
+            binding.tvDetalle.text = recursos.getString(R.string.fila_detalle, plataforma, xogo.horas)
+            // Hay que dar valor SIEMPRE, también cuando es false: la fila se
+            // recicla y podría traer el icono visible de un juego anterior.
+            binding.ivRematado.isVisible = xogo.rematado
         }
     }
 
@@ -37,8 +50,12 @@ class XogosAdapter(
     }
 
     // ¿Qué juego va en la fila de esta posición?
+    // ¿Qué juego va en la fila de esta posición? Y qué pasa al pulsarla:
+    // se llama a la función aoPulsar con ese juego.
     override fun onBindViewHolder(holder: XogoViewHolder, position: Int) {
-        holder.encher(xogos[position])
+        val xogo = xogos[position]
+        holder.encher(xogo)
+        holder.itemView.setOnClickListener { aoPulsar(xogo) }
     }
 
     // ¿Cuántas filas hay?

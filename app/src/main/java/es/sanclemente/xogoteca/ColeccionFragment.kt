@@ -7,6 +7,7 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.view.MenuProvider
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
@@ -73,8 +74,12 @@ class ColeccionFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // La lista: se le da un adaptador con los juegos de muestra.
-        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos)
+        // La lista: se le da un adaptador con los juegos de muestra y lo que
+        // hay que hacer al pulsar una fila. La lambda { xogo -> ... } es la
+        // función aoPulsar del adaptador; de momento, un Toast con el título.
+        binding.rvXogos.adapter = XogosAdapter(MeusXogos.xogos) { xogo ->
+            Toast.makeText(requireContext(), xogo.titulo, Toast.LENGTH_SHORT).show()
+        }
         // Hay juegos: el texto de «colección vacía» no se ve.
         // isVisible = false equivale a visibility = View.GONE.
         binding.tvBaleiro.isVisible = false
